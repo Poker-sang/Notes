@@ -74,7 +74,7 @@
          & \lim_{x\to0^+}{\p{1+\frac1x}^x}                     &  & =1                  \\
          & \lim_{x\to\infty}{\p{1+\frac1x}^x}                  &  & =\e                 \\
          & \lim_{n\to\infty}{\frac1n\sum_{i=1}^nf\p{\frac in}} &  & =\int_0^1f\p{x}\d x \\
-         & \lim_{n\to\infty}{\sqrt[n]{\sum a_i^n}}             &  & =\max{\B{a_i}}
+         & \lim_{n\to\infty}{\sqrt[n]{\sum_{i=1}^k a_i^n}} &  & =\max_{1\le i\le k} a_i\quad(k\text{固定},\ a_i\ge0)
     \end{aligned}\]
 
 注：函数$\p{1+\dfrac1x}^x$在$\p{0,+\infty}$上单调递增
@@ -98,7 +98,8 @@ $x$为函数，$\lim\limits_{x\to0}$时，可对乘除因子替换
         \p{1+ax}^\frac1{bx} & \sim\e^\frac ab(1-\frac{a^2}{2b}x) \\
     \end{aligned}\]
 
-\[\int_\C^{\varphi\p{x}}f\p{x}\d x\sim x^{n\p{m+1}};\text{其中}n\text{为}\varphi\p{x}\text{的阶数，}m\text{为}f\p{x}\text{的阶数}\]
+若 $x\to0^+$ 时 $\varphi(x)\sim b x^n$、$f(x)\sim a x^m$，其中 $a\ne0,\ b,n>0,\ m>-1$，且 $f$ 在零点右侧局部可积，则
+\[\int_0^{\varphi(x)} f(t)\d t\sim\frac{ab^{m+1}}{m+1}x^{n(m+1)}.\]
 
 \subsection{泰勒展开}
 
@@ -134,17 +135,9 @@ $x$为函数，$\lim\limits_{x\to0}$时，可对乘除因子替换
 
 \subsection{使用条件}
 
-\paragraph{去心邻域内导数存在（不能只是一个点导数存在）}
+在趋近点的去心邻域内（单侧极限取相应一侧，趋于无穷取相应尾区间），$f,g$ 可导且 $g'(x)\ne0$。
 
-\[x\in\mathring{U}\p{x_0}\text{（}x_0\text{可取}\infty\text{）};
-    \exists f^\prime\p{x_0};
-    \exists g^\prime\p{x_0}\]
-
-\paragraph{极限存在或为无穷}
-
-\[g^\prime\p{x_0}\neq0;\exists\lim_{x\to x_0}\frac{f^\prime\p{x}}{g^\prime\p{x}}\text{或}=\infty\]
-
-\paragraph{符合$\dfrac00$或$\dfrac{\text{任意}}{\infty}$}
+若 $f(x),g(x)$ 同时趋于零，或 $|g(x)|\to\infty$，且 $f'(x)/g'(x)$ 的极限存在（允许为正、负无穷），则可用洛必达法则。
 
 \subsection{结论}
 
@@ -164,9 +157,9 @@ $x$为函数，$\lim\limits_{x\to0}$时，可对乘除因子替换
 
 \[\lim_{\substack{x\to0^+ \\ y\to0^+}}\frac{x^py^q}{x^m+y^n}\]
 
-$m$、$n$全为偶数且$\dfrac pm+\dfrac qn>1$时$\lim\limits_{\substack{x\to0^+ \\ y\to0^+}}\dfrac{x^py^q}{x^m+y^n}=0$，否则不存在
-
-$\dfrac pm+\dfrac qn\leqslant1$时，路径$y=kx^{\frac{m-p}q}$可说明极限不存在
+设 $m,n,p,q>0$。令 $u=x^m,\ v=y^n$，则原式为 $u^{p/m}v^{q/n}/(u+v)$。
+若 $p/m+q/n>1$，原式介于 $0$ 与 $(u+v)^{p/m+q/n-1}$ 之间，故极限为零。
+若 $p/m+q/n\le1$，沿 $u=v$ 原式为 $\frac12u^{p/m+q/n-1}$，而沿 $v=u^k$（取充分大的 $k$）原式趋于零，故极限不存在。
 
 \part{导数}
 
@@ -265,11 +258,11 @@ $f^{\prime\prime}\p{x_0}$在$x_0$两侧异（同）号$\implies x_0$是（不是
 
 \[y=kx+b\]
 
-\[\lim_{x\to\pm\infty}f\p{x}=kx+b\]
+\[\lim_{x\to\pm\infty}\br{f(x)-(kx+b)}=0,\qquad k\ne0\quad\text{（两个方向分别判断）}\]
 
 \[\left\{\begin{aligned}
          & \lim_{x\to\pm\infty}\frac{f\p{x}}x=k \\
-         & \lim_{x\to\pm\infty}f\p{x}-kx=b
+         & \lim_{x\to\pm\infty}\br{f(x)-kx}=b
     \end{aligned}\right.\]
 
 \subsection{莱布尼茨公式}
@@ -277,7 +270,7 @@ $f^{\prime\prime}\p{x_0}$在$x_0$两侧异（同）号$\implies x_0$是（不是
 \[\p{uv}^{\p{n}}=\sum_{k=0}^n\binom nku^{\p{n-k}}v^{\p{k}}\]
 
 \subsection{中值定理}
-
+以下 $a<b$。积分中值定理要求 $f$ 在 $[a,b]$ 连续。微分中值定理要求涉及的函数在 $[a,b]$ 连续、在 $(a,b)$ 可导；柯西定理写成商式时另设 $g'(x)\ne0$。
 \[\begin{tblr}{
             cells={mode=dmath},
             colspec={c|c|c},
@@ -288,7 +281,7 @@ $f^{\prime\prime}\p{x_0}$在$x_0$两侧异（同）号$\implies x_0$是（不是
         定理       & 公式                                                                                              & 约束                     \\
         \hline
         积分中值定理   & f\p{\xi}=\frac{\int_a^bf\p{x}\d x}{\left.x\right|_a^b}                                          & \xi\in\left[a,b\right] \\
-        罗尔中值定理   & a=b\Rightarrow f^\prime\p{\xi}=0                                                                & \xi\in\p{a,b}          \\
+        罗尔中值定理   & f(a)=f(b)\Rightarrow f^\prime\p{\xi}=0                                                                & \xi\in\p{a,b}          \\
         拉格朗日中值定理 & f^\prime\p{\xi}=\frac{\left.f\p{x}\right|_a^b}{\left.x\right|_a^b}                              & \xi\in\p{a,b}          \\
         柯西中值定理   & \frac{f^\prime\p{\xi}}{g^\prime\p{\xi}}=\frac{\left.f\p{x}\right|_a^b}{\left.g\p{x}\right|_a^b} & \xi\in\p{a,b}          \\
         \hline
@@ -298,11 +291,11 @@ $f^{\prime\prime}\p{x_0}$在$x_0$两侧异（同）号$\implies x_0$是（不是
 
 \subsection{泰勒中值定理}
 
-$R_n\p{x}$为余项
+$R_n$ 为余项。记 $h=x-x_0,\ k=y-y_0$，$D_{h,k}=h\partial_u+k\partial_v$ 作用于 $f(u,v)$。
 
 \[\begin{aligned}
         f\p{x}   & =\sum_{i=0}^n\p{x-x_0}^i\frac{f^{\p{i}}\p{x_0}}{i!}+R_n\p{x}                                           \\
-        f\p{x,y} & =\sum_{i=0}^n\br{\p{x-x_0}\partial_x+\p{y-y_0}\partial_y}^i\frac{f\p{x_0,y_0}}{i!}+R_n\p{x,y}\label{2}
+        f\p{x,y} & =\sum_{i=0}^n\frac{(D_{h,k}^{\,i} f)(x_0,y_0)}{i!}+R_n\p{x,y}
     \end{aligned}\]
 
 \subsubsection{佩亚诺型余项}
@@ -316,15 +309,13 @@ $R_n\p{x}$为余项
 
 \subsubsection{拉格朗日型余项\label{Lagrange}}
 
-$\xi$介于$x,x_0$
-
-$\eta$介于$y,y_0$
+一元情形令 $\xi=x_0+\theta h$；二元情形取 $(\xi,\eta)=(x_0+\theta h,y_0+\theta k)$，其中 $0<\theta<1$。
 
 \[\begin{aligned}
         R_n\p{x}   & =
         \p{x-x_0}^{n+1}\frac{f^{\p{n+1}}\p{\xi}}{\p{n+1}!} \\
         R_n\p{x,y} & =
-        \br{\p{x-x_0}\partial_x+\p{y-y_0}\partial_y}^{n+1}\frac{f\p{\xi,\eta}}{\p{n+1}!}
+        \frac{(D_{h,k}^{\,n+1} f)(\xi,\eta)}{(n+1)!}
     \end{aligned}\]
 
 \subsubsection{*误差估计式}
@@ -341,8 +332,8 @@ $\eta$介于$y,y_0$
     \end{aligned}\right\}
     \implies
     \left\{\begin{aligned}
-        P_n\p{x}   & =\sum_{i=0}^nx^i\frac{f^{\p{i}}\p{0}}{i!}+R_n\p{x}                       \\
-        P_n\p{x,y} & =\sum_{i=0}^n\p{x\partial_x+y\partial_y}^i\frac{f\p{0,0}}{i!}+R_n\p{x,y}
+        f\p{x}   & =\sum_{i=0}^n x^i\frac{f^{(i)}(0)}{i!}+R_n\p{x} \\
+        f\p{x,y} & =\sum_{i=0}^n\frac{(D_{x,y}^{\,i}f)(0,0)}{i!}+R_n\p{x,y}
     \end{aligned}\right.\]
 
 \subsubsection{麦克劳林公式\label{Maclaurin}}
@@ -358,9 +349,9 @@ $\eta$介于$y,y_0$
         \e^x           & 1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+o\p{x^3}           & \series0\frac{x^n}{n!}                                 & \sr                      \\
         \sin x         & x-\frac{x^3}{3!}+\frac{x^5}{5!}+o\p{x^5}             & \series0\p{-1}^n\frac{x^{2n+1}}{\p{2n+1}!}             & \sr                      \\
         \cos x         & 1-\frac{x^2}{2!}+\frac{x^4}{4!}+o\p{x^4}             & \series0\p{-1}^n\frac{x^{2n}}{\p{2n}!}                 & \sr                      \\
-        \tan x         & x+\frac13x^3+\frac2{15}x^5+o\p{x^5}                  & \series1\frac{B_{2n}\p{-4}^n\p{1-4^n}}{\p{2n}!}^{2n-1} & \p{-\frac\pi2,\frac\pi2} \\
+        \tan x         & x+\frac13x^3+\frac2{15}x^5+o\p{x^5}                  & \series1\frac{B_{2n}\p{-4}^n\p{1-4^n}}{\p{2n}!}x^{2n-1} & \p{-\frac\pi2,\frac\pi2} \\
         \arctan x      & x-\frac{x^3}3+\frac{x^5}5+o\p{x^5}                   & \series0\frac{\p{-1}^n}{2n+1}x^{2n+1}                  & \br{-1,1}                \\
-        \arcsin x      & x+\frac16x^3+\frac3{40}x^5+o\p{x^5}                  & \series0\frac{\p{2n}!}{4^n\p{n!}^2\p{2n+1}} x^{2n+1}   & \p{-1,1}                 \\
+        \arcsin x      & x+\frac16x^3+\frac3{40}x^5+o\p{x^5}                  & \series0\frac{\p{2n}!}{4^n\p{n!}^2\p{2n+1}} x^{2n+1}   & \br{-1,1}                 \\
         \ln\p{1+x}     & x-\frac{x^2}2+\frac{x^3}3+o\p{x^3}                   & \series1-\frac{{\p{-x}}^n}n                            & \left(-1,1\right]        \\
         \ln\p{1-x}     & -x-\frac{x^2}2-\frac{x^3}3+o\p{x^3}                  & \series1-\frac{x^n}n                                   & \left[-1,1\right)        \\
         \frac1{1+x}    & 1-x+x^2-x^3+o\p{x^3}                                 & \series0\p{-x}^n                                       & \p{-1,1}                 \\
@@ -372,7 +363,7 @@ $\eta$介于$y,y_0$
 \subsection{多元函数极值（拉格朗日乘数法）}
 
 \subsubsection{二元情况}
-
+设 $f,\varphi$ 连续可微。在 $\nabla\varphi\ne0$ 的约束点，局部极值必须满足以下乘数方程。
 \[\left.\begin{aligned}
          & \left\{\begin{aligned}
                       \text{约束条件：} & \varphi\p{x,y}=0 \\
@@ -385,9 +376,8 @@ $\eta$介于$y,y_0$
     \end{aligned}\right\}
     \implies
     \begin{aligned}
-         & \text{解得几组}\p{x_i,y_i}\text{即为可能的极值点}                    \\
-         & \text{（若无约束条件}\varphi\text{，可设约束为}\varphi\equiv0\text{，} \\
-         & \text{即}\nabla\varphi=\nabla f=\p{0,0}\text{）}
+         & \text{方程的解是候选点，须沿约束检验。} \\
+         & \text{另查满足约束且 }\nabla\varphi=0\text{ 的点。无约束时直接求 }\nabla f=0\text{。}
     \end{aligned}\]
 
 拉格朗日函数写法：
@@ -401,34 +391,36 @@ $\eta$介于$y,y_0$
         \end{aligned}\right.\implies\text{解得几组}\p{x_i,y_i}\text{即为可能的极值点}
     \end{gathered}\]
 
-\subsubsection{二元检验可能的极值点}
+\subsubsection{无约束二元函数的二阶判别}
+
+设 $f$ 在内点 $(x_0,y_0)$ 的邻域内二阶连续可微，且 $\nabla f(x_0,y_0)=0$。有约束时可先消元，再对约束上的函数判别。
 
 \begin{enumerate}
-    \item[$A$] $=f^{\prime\prime2}_{xx}\p{x_0,y_0}$
-    \item[$B$] $=f^{\prime\prime2}_{xy}\p{x_0,y_0}$
-    \item[$C$] $=f^{\prime\prime2}_{yy}\p{x_0,y_0}$
+    \item[$A$] $=f^{\prime\prime}_{xx}\p{x_0,y_0}$
+    \item[$B$] $=f^{\prime\prime}_{xy}\p{x_0,y_0}$
+    \item[$C$] $=f^{\prime\prime}_{yy}\p{x_0,y_0}$
 \end{enumerate}
 
 \[\begin{aligned}
-        \left.\begin{aligned}B^2<AC\\A>0\end{aligned}\right\} & \implies f{\p{x_0,y_0}}\text{为极小值点} \\
-        \left.\begin{aligned}B^2<AC\\A<0\end{aligned}\right\} & \implies f{\p{x_0,y_0}}\text{为极大值点} \\
-        B^2>AC                                                & \implies f{\p{x_0,y_0}}\text{不取极值}  \\
+        \left.\begin{aligned}B^2<AC\\A>0\end{aligned}\right\} & \implies \p{x_0,y_0}\text{为极小值点} \\
+        \left.\begin{aligned}B^2<AC\\A<0\end{aligned}\right\} & \implies \p{x_0,y_0}\text{为极大值点} \\
+        B^2>AC                                                & \implies \p{x_0,y_0}\text{不取极值}  \\
         B^2=AC                                                & \implies\text{需进一步讨论}
     \end{aligned}\]
 
 \subsubsection{n元情况}
-
+设有 $m<n$ 个连续可微的等式约束，各约束梯度在所考察的点线性无关；秩不足的可行点另行检验。
 \[\def\xs{\p{x_1,x_2,\cdots,x_n}}
     \left.\begin{aligned}
          & \left\{\begin{aligned}
                       \text{约束条件}\Phi\text{：} & \varphi_1\xs=0     \\
                                               & \varphi_2\xs=0     \\
                                               & \vdots             \\
-                                              & \varphi_{n-1}\xs=0 \\
+                                              & \varphi_m\xs=0 \\
                       \text{目标函数：}            & f\xs
                   \end{aligned}\right.             \\
          & \left\{\begin{aligned}
-                       & \nabla f=\sum_i\lambda_i\nabla\varphi_i\text{（三元时共面）} \\
+                       & \nabla f=\sum_{i=1}^m\lambda_i\nabla\varphi_i \\
                        & \text{约束条件}\Phi
                   \end{aligned}\right.
     \end{aligned}\right\}\implies\text{解得几组}\xs\text{即为可能的极值点}\]
@@ -470,10 +462,10 @@ $\eta$介于$y,y_0$
 \[\int f\p{x}g\p{x}\d x=\int f\p{x}\d\p{\int g\p{x}\d x}\]
 
 \subsection{第二类换元法}
-
+令 $x=\varphi(t)$，取 $\varphi$ 可逆且连续可微的区间。对连续函数 $f$，
 \[\begin{aligned}
-         & \int f\p{x}\d x                &  & =\left.\int f\p{t}\d t\right|_{t=\varphi\p{x}}                                                                   \\
-         & \int_a^bf\br{\varphi\p{x}}\d x &  & =\left.\int_{\varphi\p{a}}^{\varphi\p{b}}{f\p{t}\frac{{\d\varphi}^{-1}\p{t}}{ \d t}\d t}\right|_{t=\varphi\p{x}}
+    \int f(x)\d x &=\left.\int f(\varphi(t))\varphi'(t)\d t\right|_{t=\varphi^{-1}(x)},\\
+    \int_{\varphi(a)}^{\varphi(b)} f(x)\d x &=\int_a^b f(\varphi(t))\varphi'(t)\d t.
     \end{aligned}\]
 
 \subsection{分部积分}
@@ -521,7 +513,7 @@ $\eta$介于$y,y_0$
                                   & \mathrm{arsinh} x & \frac1{\sqrt{x^2+1}}        &
                                   & \mathrm{arcosh} x & \frac1{\sqrt{x^2-1}}          \\
                                   & \mathrm{artanh} x & \frac1{1-x^2}               &
-                                  & \mathrm{arcoth} x & \frac1{x^2-1}                 \\
+                                  & \mathrm{arcoth} x & \frac1{1-x^2}                 \\
                                   & \mathrm{arsech} x & -\frac1{\abs x\sqrt{1-x^2}} &
                                   & \mathrm{arcsch} x & -\frac1{\abs x\sqrt{1+x^2}}   \\
         \hline
@@ -555,14 +547,12 @@ $\eta$介于$y,y_0$
 
 \[\frac{\mathcal U\p{x}}{\mathcal V\p{x}}=\mathcal U_1\p{x}+\frac{r\p{x}}{\mathcal V\p{x}}\]
 
-在实数范围内因式分解分母：
-
-\[\frac{r\p{x}}{\mathcal V\p{x}}=\frac{r\p{x}}{\prod{\p{x-A}}^p\p{x^2+Mx+N}}\]
-
-拆分：
-
-\[\frac{r\p{x}}{\mathcal V\p{x}}=
-    \sum\br{\sum_{i=1}^p\frac{a_i}{{\p{x-A}}^i}+\frac{bx+c}{x^2+Mx+N}}\]
+在实数范围内将分母分解为一次因子和不可约二次因子（常数因子可除入分子）：
+\[\mathcal V(x)=\prod_i (x-A_i)^{p_i}\prod_j Q_j(x)^{q_j},\qquad Q_j(x)=x^2+M_j x+N_j.\]
+真分式可拆为
+\[\frac{r(x)}{\mathcal V(x)}
+ =\sum_i\sum_{k=1}^{p_i}\frac{a_{ik}}{(x-A_i)^k}
+ +\sum_j\sum_{k=1}^{q_j}\frac{b_{jk}x+c_{jk}}{Q_j(x)^k}.\]
 
 使用留数法等方法求出系数$a,b,c$，后分别积分。
 
@@ -586,7 +576,7 @@ $\eta$介于$y,y_0$
 \[=\left\{\begin{aligned}
          & \frac{2bx+bp-2a^2}{4\p{\lambda-1}a^2\p{x^2+px+q}^{\lambda-1}}+\frac{b\p{2\lambda-3}}{2\p{\lambda-1}a^2}\int\frac{\d x}{\p{x^2+px+q}^{\lambda-1}} &  &
         \p{\lambda>1}                                                                                                                                            \\
-         & \frac{\ln\p{x^2+px+q}}2+\frac ba\arctan{\frac{x+2p}{2a}}+\C                                                                                      &  &
+         & \frac{\ln\p{x^2+px+q}}2+\frac ba\arctan{\frac{2x+p}{2a}}+\C                                                                                      &  &
         \p{\lambda=1}                                                                                                                                            \\
     \end{aligned}\right.\]
 
@@ -696,7 +686,7 @@ $\eta$介于$y,y_0$
 
 绕$x$轴
 
-\[S=2\pi\int_A^By\d s\]
+\[S=2\pi\int_A^B\abs y\d s\]
 
 \subsubsection{平面曲线曲率（参数方程）}
 
@@ -840,7 +830,7 @@ $\rho\p{\cdots}\equiv1$时，质心相当于形心
 \subsubsection{古尔丁定理}
 
 \paragraph{旋转体体积（平面图形$D$绕直线$l:Ax+By+C=0$旋转）}
-
+设区域 $D$ 位于旋转轴的一侧（可接触边界），其面积有限。
 \[V=\iint_D2\pi d_l\p{x,y}\d\sigma=2\pi\iint_D\frac{\abs{Ax+By+C}}{\sqrt{A^2+B^2}}\d\sigma\]
 
 \subparagraph{若$D$形心为$\p{x_0,y_0}$}
@@ -893,7 +883,7 @@ $\theta\in\br{\theta_1,\theta_2}$
 
 \[\int_L f\p{x,y}\d s
     =\int^b_a f\p{x,y}\sqrt{x^{\prime 2}+y^{\prime 2}}\d t
-    =\int_{\theta_2}^{\theta_1}f\p{x,y}\sqrt{r^2+r^{\prime2}}\d\theta\]
+    =\int_{\theta_1}^{\theta_2}f\p{x,y}\sqrt{r^2+r^{\prime2}}\d\theta\]
 
 \[\int_\Gamma f\p{x,y,z}\d s
     =\int^b_af\p{x,y,z}\sqrt{x^{\prime 2}+y^{\prime 2}+z^{\prime 2}}\d t\]
@@ -965,7 +955,7 @@ $t:A\to B$
 
 \subsubsection{平面曲线积分路径无关}
 
-$\int_LP\d x+Q\d y$与积分路径无关
+设定义域 $D$ 是单连通开域，$P,Q$ 在 $D$ 内一阶连续可微。下面的闭路积分条件对 $D$ 内所有分段光滑闭曲线成立。
 
 \[\begin{aligned}
              & \int_LP\d x+Q\d y=\int_A^BP\d x+Q\d y \\
@@ -976,12 +966,12 @@ $\int_LP\d x+Q\d y$与积分路径无关
 
 \subsubsection{空间曲线积分路径无关}
 
-$\int_\Gamma P\d x+Q\d y+R\d z$与积分路径无关
+设定义域是空间中的单连通开域，$P,Q,R$ 在该开域内一阶连续可微。下面的闭路积分条件对域内所有分段光滑闭曲线成立。
 
 \[\begin{aligned}
              & \int_\Gamma P\d x+Q\d y+R\d z=\int_A^BP\d x+Q\d y+R\d z \\
         \iff & \oint_\Gamma P\d x+Q\d y+R\d z=0                        \\
-        \iff & \Sigma\text{内};
+        \iff & \text{定义域内};
         \left\{\begin{aligned}
                    R_y^\prime=Q_z^\prime \\
                    P_z^\prime=R_x^\prime \\
@@ -1011,42 +1001,42 @@ $\d S=\norm{\d\boldsymbol S}=\sqrt{\p{\d y\d z}^2+\p{\d z\d x}^2+\p{\d x\d y}^2}
 
 \[\iint_\Sigma f\p{x,y,z}\d S=
     \iint_{D_{xy}}f\p{x,y,z}\sqrt{z_x^{\prime 2}+z_y^{\prime 2}+1}\d x\d y\]
-
+若曲面由 $F(x,y,z)=0$ 给出，且在所取图形曲面上 $F_z\ne0$，则
 \[\iint_\Sigma f\p{x,y,z}\d S=
-    \iint_{D_{xy}}f\p{x,y,z}\norm{\nabla F}\d x\d y\]
+    \iint_{D_{xy}}f\p{x,y,z}\frac{\norm{\nabla F}}{|F_z|}\d x\d y\]
 
 \subsubsection{第二类（坐标积分、可轮换）}
 
-取曲面法向量与投影坐标轴（$z$轴为例）夹角余弦的符号（$\mathrm{sgn}\p{\nabla F\cdot \boldsymbol e_z}$）
+取 $z=z(x,y)$ 的向上侧时用正号，向下侧时用负号；$\boldsymbol n=(\cos\alpha,\cos\beta,\cos\gamma)$ 表示选定方向的单位法向量。
 
 \[\iint_\Sigma P\d y\d z+Q\d z\d x+R\d x\d y=
     \pm\iint_\Sigma\frac{-Pz_x^\prime-Qz_y^\prime+R}{\sqrt{z_x^{\prime2}+z_y^{\prime2}+1}}\d S=
-    \pm\iint_\Sigma\p{P\cos\alpha+Q\cos\beta+R\cos\gamma}\d S\]
+    \iint_\Sigma\p{P\cos\alpha+Q\cos\beta+R\cos\gamma}\d S\]
 
-\[\iint_\Sigma\vpsi\cdot\d\boldsymbol S=\pm\iint_\Sigma\vpsi\cdot\boldsymbol n\d S\]
+\[\iint_\Sigma\vpsi\cdot\d\boldsymbol S=\iint_\Sigma\vpsi\cdot\boldsymbol n\d S\]
 
 \subsubsection{合一投影法（可轮换）}
 
-取曲面法向量与投影坐标轴（$z$轴为例）夹角余弦的符号（$\mathrm{sgn}\p{\nabla F\cdot \boldsymbol{e}_z}$）
+按选定法向与 $z$ 轴正方向夹角余弦的符号取正负号。
 
 \[\iint_\Sigma P\d y\d z+Q\d z\d x+R\d x\d y=
     \pm\iint_{D_{xy}}\p{-Pz_x^\prime-Qz_y^\prime+R}\d x\d y\]
 
 \[\iint_\Sigma\vpsi\cdot\d\boldsymbol S
-    =\pm\iint_{D_{xy}}\vpsi\cdot\nabla F\d x\d y\]
+    =\pm\iint_{D_{xy}}\vpsi\cdot\frac{\nabla F}{F_z}\d x\d y\]
 
 根据右手定则确定有向曲面方向
 
 
-取曲面法向量与投影坐标轴（$z$轴为例）夹角余弦的符号（$\mathrm{sgn}\p{\nabla F\cdot \boldsymbol{e}_z}$）
+当边界取向与曲面的向上侧相配时取正号，与向下侧相配时取负号。
 
-\[\oint_\Gamma P\d x+Q\d y+R\d z=\iint_{D_{xy}}
+\[\oint_\Gamma P\d x+Q\d y+R\d z=\pm\iint_{D_{xy}}
     \br{-\p{R_y^\prime-Q_z^\prime}z_x^\prime
         -\p{P_z^\prime-R_x^\prime}z_y^\prime
         +\p{Q_x^\prime-P_y^\prime}}\d x\d y\]
 
 \[\oint_\Gamma\vpsi\cdot\d\boldsymbol r
-    =\pm\iint_{D_{xy}}\abs{\boldsymbol n,\nabla,\vpsi}\d x\d y\]
+    =\pm\iint_{D_{xy}}\p{\nabla\times\vpsi}\cdot\frac{\nabla F}{F_z}\d x\d y\]
 
 \subsubsection{高斯公式}
 
@@ -1060,13 +1050,9 @@ $\d S=\norm{\d\boldsymbol S}=\sqrt{\p{\d y\d z}^2+\p{\d z\d x}^2+\p{\d x\d y}^2}
 
 \subsubsection{曲面积分路径无关}
 
-$\iint_\Sigma P\d y\d z+Q\d z\d x+R\d x\d y$与积分路径无关
-
-\[\begin{aligned}
-             & \iint_\Sigma P\d y\d z+Q\d z\d x+R\d x\d y\text{与积分路径无关} \\
-        \iff & \oiint_\Sigma P\d y\d z+Q\d z\d x+R\d x\d y=0            \\
-        \iff & \Omega\text{内};P_x^\prime+Q_y^\prime+R_z^\prime=0
-    \end{aligned}\]
+若 $\vpsi$ 在包含闭区域 $\overline\Omega$ 的开集上一阶连续可微，且 $\nabla\cdot\vpsi=0$，由高斯公式得
+\[\oiint_{\partial\Omega}\vpsi\cdot\d\boldsymbol S=0.\]
+若两个有向曲面有相同的定向边界，且两者反向拼成的闭曲面围成的区域全在上述无散度区域内，则它们的通量相同。
 
 \subsection{应用}
 
@@ -1109,6 +1095,7 @@ $\iint_\Sigma P\d y\d z+Q\d z\d x+R\d x\d y$与积分路径无关
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{RelationshipsOfMultipleIntegrals.png}
+    \par\small 图中投影法的 $F$ 取为 $z-z(x,y)$。对一般隐式表示，面积元为 $\d S=\norm{\nabla F}\,\d x\d y/|F_z|$。
 \end{figure}
 
 \part{空间解析几何}
@@ -1319,9 +1306,8 @@ $f\p{x}\equiv0$时，为齐次
 
 \[y_r=\sum_{i=1}^k\C_ix^{i-1}\cdot\e^{rx}\]
 
-\paragraph{特别的：$r$为共轭复根（$r=\alpha\pm\beta\i$）时，可改写为两个实根}
-
-\[y_r=(\C_1\cos{\beta x}+\C_2\sin{\beta x})\e^{\alpha x}\]
+\paragraph{实系数方程的共轭复根 $r=\alpha\pm\beta\i$（$\beta>0$），各为 $k$ 重时}
+\[y_r=\e^{\alpha x}\sum_{j=0}^{k-1}x^j\p{A_j\cos(\beta x)+B_j\sin(\beta x)}.\]
 
 \section{二阶常系数线性微分方程}
 
@@ -1385,11 +1371,8 @@ $\mathcal P_n$表示$n$次多项式
     \end{aligned}\right\}
     \implies\]
 
-\[y^*=x^k\br{\mathcal U_m\p{x}\cos{\omega x}+\mathcal V_m\p{x}\sin{\omega x}}\e^{\lambda x}
-    \left\{\begin{aligned}
-         & k=0 & \p{\lambda\pm\omega \i\text{不是特征方程根}} \\
-         & k=1 & \p{\lambda\pm\omega \i\text{是特征方程根}}
-    \end{aligned}\right.\]
+\[y^*=x^k\br{\mathcal U_m\p{x}\cos{\omega x}+\mathcal V_m\p{x}\sin{\omega x}}\e^{\lambda x}\]
+其中 $k$ 为 $\lambda+\i\omega$ 的特征根重数，非根取 $0$。
 
 当$\omega=0$时，$m=n_1$
 
@@ -1438,13 +1421,13 @@ $D$算子：
 \paragraph{$f\p{x}=\mathcal P\p{x}$：}
 
 使用$\dfrac1{1-x}=\series0x^n$泰勒展开$\dfrac1{\mathcal F\p{D}}$（不考虑收敛域，但对应$x$不包含常数项），
-使得展开后$D$的最高次幂不小于$\mathcal P\p{x}$即可
+对次数为 $m$ 的多项式，保留 $D^0$ 到 $D^m$ 的所有项即可，因为更高阶导数为零。
 
-\[y^*=\frac1{D^2+pD+q}\mathcal P\p{x}=\frac1q\cdot\frac1{1+\frac{D^2+pD}q}\mathcal P\p{x}=\frac1q\cdot\br{1+\frac{D^2+pD}q+\p{\frac{D^2+pD}q}^2+\cdots}\mathcal P\p{x}\]
+\[y^*=\frac1{D^2+pD+q}\mathcal P\p{x}=\frac1q\cdot\frac1{1+\frac{D^2+pD}q}\mathcal P\p{x}=\frac1q\cdot\br{1-\frac{D^2+pD}q+\p{\frac{D^2+pD}q}^2-\cdots}\mathcal P\p{x}\]
 
-若$\mathcal F\p{D}=D^2+pD$不含常数项，则先提出$\dfrac1D$
+若 $q=0,\ p\ne0$，先提出 $\dfrac1D$；若 $p=q=0$，直接积分两次。
 
-\[y^*=\frac1{D^2+pD}\mathcal P\p{x}=\frac1{pD}\cdot\frac1{1+\frac Dp}\mathcal P\p{x}=\frac1{pD}\cdot\br{1+\frac Dp+\p{\frac Dp}^2+\cdots}\mathcal P\p{x}\]
+\[y^*=\frac1{D^2+pD}\mathcal P\p{x}=\frac1{pD}\cdot\frac1{1+\frac Dp}\mathcal P\p{x}=\frac1{pD}\cdot\br{1-\frac Dp+\p{\frac Dp}^2-\cdots}\mathcal P\p{x}\]
 
 \paragraph{$f\p{x}=\e^{kx}y\p{x}$：移位定理}
 
@@ -1462,7 +1445,8 @@ $D$算子：
 
 \subsection{条件（微分换序）}
 
-\[P\p{x,y}\d x+Q\p{x,y}\d y=0\text{是全微分方程}\iff P_y^\prime=Q_x^\prime\]
+在单连通开域中，若 $P,Q$ 一阶连续可微，则
+\[P(x,y)\d x+Q(x,y)\d y\text{ 是某个函数的全微分}\iff P_y=Q_x.\]
 
 \part{无穷级数}
 
@@ -1531,8 +1515,8 @@ $D$算子：
 
 $\sum\dfrac1{u_n}$中，若$u_n$在$|$记号左侧则收敛，在$|$记号右侧则发散
 
-$\sum\dfrac{v_n}{u_n}$中，若$u_n$在$|$记号左侧，且$v_n$在$u_n$右侧时收敛，否则发散
-（$\dfrac{n^p\p{1\geqslant p>0}}{n^q\p{q>1}}$除外，需进一步$p>q+1$才收敛）
+一般的商 $\sum v_n/u_n$ 还需判断比值的衰减速度。例如
+\[\sum_{n=1}^{\infty}\frac{n^p}{n^q}=\sum_{n=1}^{\infty}\frac1{n^{q-p}}\quad\text{当且仅当 }q>p+1\text{ 时收敛。}\]
 
 \section{任意项级数}
 
@@ -1561,7 +1545,7 @@ $\sum\dfrac{v_n}{u_n}$中，若$u_n$在$|$记号左侧，且$v_n$在$u_n$右侧�
     \end{aligned}\right.\]
 
 \subsection{积分审敛法}
-
+设 $f$ 在 $[1,+\infty)$ 的每个有限闭区间上可积，且从某点起非负、单调不增，则
 \[\series1f\p{n}\text{敛散同}
     \int_1^{+\infty}f\p{x}\d x\]
 
@@ -1617,9 +1601,8 @@ $\sum\dfrac{v_n}{u_n}$中，若$u_n$在$|$记号左侧，且$v_n$在$u_n$右侧�
 
 积分后，收敛域可能扩大（边界点可能收敛）
 
-\[\sum a_nx^n=\int_0^x\br{\sum\frac\d{\d x}\p{a_nx^n}}\d x\]
-
-注：定积分下限$0$表示原级数常数项
+设 $S(x)=\series0 a_nx^n$。在 $|x|<R$ 内，
+\[S(x)=a_0+\int_0^x S'(t)\d t.\]
 
 \subsection{系数模比值法}
 
@@ -1667,7 +1650,7 @@ $f\p{x}$在一个周期内有：
     \item 只有有限个极值点
 \end{enumerate}
 
-即$f\p{x}$的傅里叶级数在$\sr$连续，且
+则 $f$ 的傅里叶级数在每一点都收敛，其和为
 
 \begin{enumerate}
     \item $x_0$连续时，级数收敛于$f(x_0)$

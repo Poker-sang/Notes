@@ -60,7 +60,7 @@
         地球重力加速度           & $g$             & $9.8$                        & $m/s^2$              \\
         真空光速                 & $c$             & $2.99792458\cdot{10}^8$      & $m/s$                \\
         绝对零度                 &                 & $0\p{-273.15^{\circ}C}$      & $K$                  \\
-        元电荷                   & $e$             & $1.602117733\cdot{10}^{-19}$ & $C$                  \\
+        元电荷                   & $e$             & $1.602176634\cdot{10}^{-19}$ & $C$                  \\
         引力常量                 & $G$             & $6.672\cdot{10}^{-11}$       & $N\cdot m^2/{kg}^2$  \\
         静电力常量               & $k$             & $8.987551\cdot{10}^9$        & $N\cdot m^2/C^2$     \\
         真空介电常量             & $\varepsilon_0$ & $8.854187817\cdot{10}^{-12}$ & $C^2/\p{N\cdot m^2}$ \\
@@ -79,7 +79,7 @@
 \section{平动与转动}
 
 \begin{enumerate}
-    \item[$r$] 为某点到参考点的位矢
+    \item[$\bs r$] 相对参考点的位矢。下表取固定转轴为$z$轴，$r_\perp$为质元到该轴的垂直距离
 \end{enumerate}
 
 \begin{center}
@@ -88,17 +88,19 @@
         \SetCell[c=3]{c}平动 &         &                         & \SetCell[c=3]{c}转动 &             &                             \\
         \hline
         位移                 & $\bs x$ &                         & 角度                 & $\theta$    &                             \\
-        速度                 & $\bs v$ & $\dfrac{\d\bs x}{\d t}$ & 角速度               & $\bs\omega$ & $\dfrac{\d\theta}{\d t}$    \\
-        加速度               & $\bs a$ & $\dfrac{\d\bs v}{\d t}$ & 角加速度             & $\bs\alpha$ & $\dfrac{\d\bs\omega}{\d t}$ \\
-        质量                 & $m$     &                         & 转动惯量             & $J$         & $\displaystyle\int r^2\d m$ \\
-        力                   & $\bs F$ & $m\bs a$                & 力矩                 & $\bs M$     & $J\bs\alpha=r\times\bs F$   \\
-        动量                 & $\bs p$ & $m\bs v$                & 角动量               & $\bs L$     & $J\bs\omega=r\times\bs p$   \\
-        冲量                 & $\bs I$ & $\bs Ft=\bs p-\bs p_0$  & 冲量矩               & $\bs H$     & $\bs Mt=\bs L-\bs L_0$      \\
-        平动动能             & $E_k$   & $\dfrac12m\bs v^2$      & 转动动能             & $E_k$       & $\dfrac12J\bs \omega^2$     \\
-        功                   & $A$     & $\bs F\bs x$            & 功                   & $A$         & $\bs M\theta$               \\
+        速度                 & $\bs v$ & $\dfrac{\d\bs x}{\d t}$ & 角速度               & $\omega_z$ & $\dfrac{\d\theta}{\d t}$ \\
+        加速度               & $\bs a$ & $\dfrac{\d\bs v}{\d t}$ & 角加速度             & $\alpha_z$ & $\dfrac{\d\omega_z}{\d t}$ \\
+        质量                 & $m$     &                         & 转动惯量             & $J_z$      & $\displaystyle\int r_\perp^2\d m$ \\
+        合力                 & $\bs F$ & $m\bs a$                & 合外力矩（轴向）     & $M_z$      & $J_z\alpha_z$ \\
+        动量                 & $\bs p$ & $m\bs v$                & 角动量（轴向）       & $L_z$      & $J_z\omega_z$ \\
+        冲量                 & $\bs I$ & $\int\bs F\d t=\Delta\bs p$ & 冲量矩（轴向）   & $H_z$      & $\int M_z\d t=\Delta L_z$ \\
+        平动动能             & $E_k$   & $\dfrac12mv^2$          & 转动动能             & $E_k$      & $\dfrac12J_z\omega_z^2$ \\
+        功                   & $A$     & $\int\bs F\cdot\d\bs r$ & 功                   & $A$        & $\int M_z\d\theta$ \\
         \hline
     \end{tblr}
 \end{center}
+
+质点相对参考点的角动量为$\bs L=\bs r\times\bs p$，单个力的力矩为$\bs M=\bs r\times\bs F$。
 
 \section{能量}
 
@@ -109,11 +111,12 @@
     \item[$a_n$] 法向加速度
 \end{enumerate}
 
-\[\bs v=R\bs\omega\]
+取$\bs r$为从圆心到质点的位矢，则
 
-\[\bs a_t=R\bs\alpha\]
+\[\bs v=\bs\omega\times\bs r,\qquad \bs a_t=\bs\alpha\times\bs r,\qquad
+  \bs a_n=\bs\omega\times\p{\bs\omega\times\bs r}.\]
 
-\[\bs a_n=\frac{\bs v^2}R=\bs v\bs\omega=R\bs\omega^2\]
+大小满足$v=R\omega$、$a_t=R\alpha$、$a_n=v^2/R=R\omega^2$。
 
 \subsection{保守力}
 
@@ -130,12 +133,14 @@
         \hline
         重力       & $mg$               & $mgh$          \\
         弹力       & $kx$               & $\dfrac12kx^2$ \\
-        引力       & $G\dfrac{Mm}{r^2}$ & $G\dfrac{Mm}r$ \\
+        引力       & $G\dfrac{Mm}{r^2}$ & $-G\dfrac{Mm}r$ \\
         电场
         力         & $k\dfrac{Qq}{r^2}$ & $k\dfrac{Qq}r$ \\
         \hline
     \end{tblr}
 \end{center}
+
+引力势能和点电荷的电势能均取无穷远处为零。
 
 \subsection{动能}
 
@@ -211,13 +216,13 @@
 
 \begin{enumerate}
     \item[$n$] 气体的物质的量，$m=nM$
-    \item[$N$] 单位体积内的气体分子数，$N=N_An$
+    \item[$N$] 气体分子总数，$N=N_An$
     \item[$m_0$] 分子质量，$m=Nm_0$
     \item[$k_B$] 玻尔兹曼常数，$R=k_BN_A$
     \item[$\bar\varepsilon_{tk}$] 分子平均平动动能
 \end{enumerate}
 
-\[p=Nk_BT=\frac13Nm_0\bar{v^2}=\frac23N\bar\varepsilon_{tk}\]
+\[p=\frac NVk_BT=\frac13\frac NVm_0\overline{v^2}=\frac23\frac NV\bar\varepsilon_{tk}\]
 
 \subsection{气体分子方均根速率}
 
@@ -237,9 +242,9 @@
         分子类型       & 平动自由度$i_t$ & 转动自由度$i_r$ & 分子平均总动能$\bar\varepsilon_k$ \\
         \hline
         单原子分子     & 3               & 0               & $\dfrac 32k_BT$                   \\
-        刚性双原子分子 & 3               & 2               & $\dfrac 52k_BT$                   \\
-        刚性多原子分子 & 3               & 3               & $3k_BT$                           \\
-        非刚性分子     & 3               & >1              & 还有振动自由度等                  \\
+        刚性线形分子（含双原子） & 3          & 2               & $\dfrac52k_BT$                    \\
+        刚性非线形分子          & 3          & 3               & $3k_BT$                           \\
+        非刚性分子              & 3          & 依构型而定       & 还需考虑振动                      \\
         \hline
     \end{tblr}
 \end{center}
@@ -297,7 +302,8 @@
 
 \[Q=\Delta E+A\]
 
-\[A=\int_{V_2}^{V_1}p\d V\]
+准静态过程中，气体从状态1膨胀或压缩到状态2所做的体积功为
+\[A=\int_{V_1}^{V_2}p\d V\]
 
 \[\Delta E=\frac mM\frac i2R\Delta T\]
 
@@ -347,13 +353,13 @@
 
 \subsection{循环过程}
 
-若$p-V$坐标轴上有默认顺时针的循环过程$C$，即
+对于$p$-$V$图上的准静态循环$C$，回到初态时有
 
 \[\Delta E=0\]
 
-\[A=Q_1-Q_2=\oint_C\d V\]
+\[A=Q_1-Q_2=\oint_Cp\,\d V\]
 
-若为逆时针即为制冷（积分为负）
+循环沿顺时针方向时气体对外做正功，沿逆时针方向时外界对气体做正功。
 
 \subsubsection{热机效率}
 
@@ -466,13 +472,14 @@
 
 \subsection{静电平衡}
 
-闭合曲面导体内，电荷分布在导体外表面上，内部无电荷分布
+静电平衡时，导体材料内部场强为零，多余的自由电荷分布在表面。若封闭空腔内有净电荷$q$，内表面的感应电荷总量为$-q$。空腔内无电荷时，多余电荷全在外表面。
 
 \begin{enumerate}
     \item[$\sigma$] 电荷的面密度
     \item[$\bs e_n$] 面的法向量
 \end{enumerate}
 
+导体表面紧邻真空一侧的场强为
 \[\bs E=\frac\sigma{\varepsilon_0}\bs e_n\]
 
 \subsection{常见导体总结}
@@ -546,7 +553,7 @@
 \begin{center}
     \begin{tblr}{colspec={c|c},hlines}
         电容类型   & 电容$C$                                          \\
-        球形电容   & $4\pi\varepsilon r\p{\dfrac1{R_1}-\dfrac1{R_2}}$ \\
+        球形电容   & $\dfrac{4\pi\varepsilon R_1R_2}{R_2-R_1}$ \\
         圆柱形电容 & $\dfrac{2\pi\varepsilon l}{\ln R_2-\ln R_1}$     \\
         平行板电容 & $\varepsilon\dfrac Sd$                           \\
     \end{tblr}
@@ -599,11 +606,12 @@
 
 \subsubsection{磁感应强度}
 
-\[B=\frac{\d\Phi}{\d S}\]
+\[\frac{\d\Phi}{\d S}=\bs B\cdot\bs e_n\]
+其中$\bs e_n$为曲面的单位法向量。
 
 \subsubsection{磁通量}
 
-\[\Phi=\int_L\bs B\cdot\d\bs S\]
+\[\Phi=\iint_S\bs B\cdot\d\bs S\]
 
 \subsection{毕奥-萨伐尔定律}
 
@@ -675,7 +683,7 @@
 
 \subsection{安培力}
 
-弗莱明右手定则
+受力方向可用弗莱明左手定则判断。
 
 \[\bs F=I\bs l\times\bs B\]
 
@@ -698,7 +706,7 @@
 
 \subsection{洛伦兹力}
 
-弗莱明右手定则
+磁场力方向对正电荷沿$\bs v\times\bs B$，对负电荷取反向。
 
 \[\bs F=q\bs v\times\bs B\]
 
@@ -737,7 +745,8 @@
 
 \subsubsection{感应电荷}
 
-\[q=\int_{t_1}^{t_2}I_i\d t=\frac{\Delta\Phi}R\]
+电阻$R$恒定时，沿所选回路正向通过的净电荷为
+\[q=\int_{t_1}^{t_2}I_i\d t=-\frac{\Delta\Psi}R=-\frac{N\Delta\Phi}R\]
 
 \subsection{运动导线内部电场}
 
