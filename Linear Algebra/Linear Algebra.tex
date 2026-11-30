@@ -233,7 +233,7 @@
 
 \[\p{A\cdot B}^2\leqslant\p{A\cdot A}\p{B\cdot B}\]
 
-\subsection{外积\label{OuterProduct}}
+\subsection{矩阵乘法}
 
 \begin{definition}
 
@@ -312,7 +312,7 @@
 
 运算律同内积（\ref{InnerProduct}）
 
-\subsection{外积（叉乘）}
+\subsection{向量积（叉乘）}
 
 \[\begin{gathered}
         \v\times\w=
@@ -326,7 +326,7 @@
         \norm{\v\times\w}=\norm\v\norm\w\sin\left<\v,\w\right>
     \end{gathered}\]
 
-运算律同外积（\ref{OuterProduct}）
+叉乘满足分配律，且$\v\times\w=-\w\times\v$，一般不满足结合律。
 
 \subsubsection{柯西-施瓦茨不等式}
 
@@ -532,7 +532,7 @@ $\w$可以由向量组$\B{\v_n}$线性表示
 \subsection{极大无关组}
 
 向量组$\B{\v_n}$中，存在一个线性无关子集$\B{\w_m}\p{n\geqslant m}$，
-能线性表示向量组内所有向量，则称为向量组的一个极大无关组（不唯一，除非$m=n$）
+能线性表示向量组内所有向量，则称为向量组的一个极大无关组（可能不唯一）
 
 \[\forall\v_j;1\leqslant j\leqslant n\to
     \v_j=\sum_{i=1}^m k_i\w_i;k_i\in\sr\]
@@ -557,11 +557,11 @@ $\w$可以由向量组$\B{\v_n}$线性表示
 
 \subsection{等价向量组}
 
-列向量组等价相当于矩阵的列等价
+列向量组等价，即它们张成相同的列空间；若两个矩阵同型，这也等价于矩阵列等价。
 
 \[\begin{aligned}
              & \B{\v_m}\cong\B{\w_n}                          \\
-        \iff & V\cong W                                       \\
+        \iff & \operatorname{Col}(V)=\operatorname{Col}(W)            \\
         \iff & r\B{\v_m}=r\B{\w_n}=r\p{\B{\v_m}\cup\B{\w_n}}  \\
         \iff & r\p{V}=r\p{W}=r\begin{bmatrix}V&W\end{bmatrix}
     \end{aligned}\]
@@ -729,7 +729,7 @@ $\w$可以由向量组$\B{\v_n}$线性表示
 \[\begin{aligned}
          & A\xv=\boldsymbol0,B\xv=\boldsymbol0\text{有非零公共解}                       \\
          & \iff\begin{bmatrix}A\\B\end{bmatrix}\xv=\boldsymbol0\text{有非零解}
-        \iff r\begin{bmatrix}A\\B\end{bmatrix}<n                                  \\
+        \iff r\begin{bmatrix}A\\B\end{bmatrix}<l                                  \\
          & \iff\B{\boldsymbol\xi_i},\B{\boldsymbol\eta_i}\text{线性相关}              \\
          & \iff\B{A\boldsymbol\eta_i}\text{线性相关或}\B{B\boldsymbol\xi_i}\text{线性相关}
     \end{aligned}\]
@@ -765,7 +765,7 @@ $\w$可以由向量组$\B{\v_n}$线性表示
 
 \subsection{特征值}
 
-特征多项式为$0$的根，重根计算重数，共$n$个
+特征多项式的根为特征值，在复数范围内按重数计算共$n$个。
 
 \[f\p{\lambda}=0\]
 
@@ -775,7 +775,7 @@ $\w$可以由向量组$\B{\v_n}$线性表示
 
 特征值$\lambda_i$的重根重数
 
-\[f\p{\lambda}=\sum_i\p{\lambda-\lambda_i}^{r_i}\]
+    \[f\p{\lambda}=\prod_i\p{\lambda_i-\lambda}^{r_i}\]
 
 $r_i$是特征值$\lambda_i$的代数重数，其中$\sum r_i=n$
 
@@ -815,7 +815,7 @@ $\pv_i$是特征值$\lambda_i$的特征向量（不唯一）
                                         & \implies\frac{\det A}\lambda\text{是}A^*\text{的特征值}                         \\
                                         & \implies\sum_ia_i\lambda^{k_i}+b\text{是}\sum_ia_iA^{k_i}+bE\text{的特征值（线性）}
         \end{aligned}\\
-        f\p{\lambda}=\sum_{i=0}^n\p{-1}^i\sum_\mu A_{\mu\mu}^{\p{i}}\lambda^{n-i}
+        f\p{\lambda}=\sum_{i=0}^n\p{-1}^{n-i}\sum_\mu A_{\mu\mu}^{\p{i}}\lambda^{n-i}
         \overset{n=2}{=\!=}\lambda^2-\mathrm{tr}A\cdot\lambda+\det A
     \end{gathered}\]
 
@@ -831,19 +831,12 @@ $\pv_i$是特征值$\lambda_i$的特征向量（不唯一）
 
 \paragraph{传递性}$A\sim B;B\sim C\implies A\sim C$
 
-\[\begin{aligned}
-        A\sim B & \iff\forall\lambda\to\p{A-\lambda E}\cong\p{B-\lambda E}         \\
-                & \iff\text{每个特征值及其代数重数、几何重数都相同}                                   \\
-                & \implies A^T\sim B^T                                             \\
-                & \implies A^{-1}\sim B^{-1}\text{（如果都可逆）}                         \\
-                & \implies A\cong B\implies r\p{A}=r\p{B}                          \\
-                & \implies\forall\lambda\to\det\p{A-\lambda E}=\det\p{B-\lambda E}
-        \implies\left\{\begin{aligned}
-                           \lambda_A    & =\lambda_B    \\
-                           \mathrm{tr}A & =\mathrm{tr}B
-                       \end{aligned}\right.                                \\
-                & \implies\det A=\det B
-    \end{aligned}\]
+\[A\sim B\implies\left\{\begin{aligned}
+    & A-\lambda E\cong B-\lambda E,\quad \det(A-\lambda E)=\det(B-\lambda E)\quad(\forall\lambda)\\
+    & \text{特征值及其代数重数、几何重数都相同}\\
+    & A^T\sim B^T,\quad A^{-1}\sim B^{-1}\text{（可逆时）}\\
+    & A\cong B,\quad r(A)=r(B),\quad \mathrm{tr}A=\mathrm{tr}B,\quad \det A=\det B
+\end{aligned}\right.\]
 
 \subsection{相似对角化\label{SimilarityDiagonalization}}
 
@@ -871,7 +864,7 @@ $r^\prime_i=n-r\p{A-\lambda_iE}:\lambda_i$几何重数
                \end{aligned}\right.
     \end{aligned}\]
 
-对于线性无关的特征向量组$\B{\pv_n}$，对其格拉姆-施密特正交化$\p{\ref{Orthogonalization}}$并单位化，仍为特征向量
+在同一特征空间内，对线性无关的特征向量组做格拉姆-施密特正交化$\p{\ref{Orthogonalization}}$并单位化，所得向量仍属于该特征空间。
 
 $A\sim\Lambda,B\sim\Lambda\implies A\sim B$
 
@@ -888,13 +881,13 @@ $A\sim\Lambda,B\sim\Lambda\implies A\sim B$
     其中$J_i$为若尔当块，顺序不唯一
 \end{definition}
 
-矩阵相似$\iff$若尔当标准型相同（排列顺序、阶数分布可能不同）
+在复数范围内，矩阵相似$\iff$若尔当标准型相同（各块的排列顺序可不同）。
 
 对于一个若尔当标准型，同一特征值对应的：
 
 $(\text{若尔当块阶数和})=(\text{代数重数})$
 
-$(\text{若尔当块阶数和}-\text{若尔当块块数})=(\text{几何重数})$
+$(\text{若尔当块的个数})=(\text{几何重数})$
 
 \subsection{若尔当块}
 
@@ -942,7 +935,7 @@ $(\text{若尔当块阶数和}-\text{若尔当块块数})=(\text{几何重数})$
 
 \subsection{*谱分解定理}
 
-$A$为实对称矩阵，$\ev_i$为$\lambda_i$对应单位特征向量
+$A$为实对称矩阵，$\ev_1,\ldots,\ev_n$是其一组标准正交特征向量基，$\ev_i$对应特征值$\lambda_i$。
 
 \[A=\sum\lambda_i\ev_i\ev^T_i\]
 
@@ -999,13 +992,9 @@ $A$为实对称矩阵，$\ev_i$为$\lambda_i$对应单位特征向量
 
 \subsubsection{正交变换法}
 
-本法要求$A$必为对称矩阵；$C$正交，$g^\prime$系数不一定为特征值，$g$系数为特征值
+本法要求$A$为实对称矩阵；$C$正交，标准型$g$的系数为特征值。
 
-（由于实对称矩阵的相似则必合同，该法同相似对角化$\p{\ref{SimilarityDiagonalization}}$）
-
-特征向量矩阵$P$即为变换矩阵，可通过$\xv=P\yv$将$f$化为标准型$g^\prime=\sum\lambda_ik_iy_i^2$
-
-注：其中$k_i$为非零常系数，且$\prod k_i=\p{\det P}^2$
+实对称矩阵的不同特征空间相互正交。在每个特征空间内选取一组标准正交基，即可构造所需的正交矩阵。
 
 构造正交矩阵：
 

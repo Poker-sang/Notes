@@ -210,11 +210,11 @@ DEBUG模式下的表示
 
 若未指定段寄存器：
 
-若出现BP，默认操作CS；否则默认操作SS
+普通内存操作数的地址含BP时默认用SS，否则用DS。
 
 \subsection{直接寻址方式(direct addressing)}
 
-[8bits或16bits]
+[16位偏移量]
 
 \subsection{寄存器间接寻址方式(register indirect)}
 

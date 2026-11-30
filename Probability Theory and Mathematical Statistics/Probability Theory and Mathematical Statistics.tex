@@ -191,13 +191,15 @@ $F\p{x}$、$F\p{x,y}$等
 
 \[P\B{X=x_0}=\lim_{x\to x_0^+}F\p{x}-\lim_{x\to x_0^-}F\p{x}\]
 
-当$F\p{x}$连续时（连续型随机变量）
+当$F$在$x_0$连续时，
 
 \[P\B{X=x_0}=0\]
 
+若分布绝对连续，记相应密度为$f$，则
+
 \[F\p{x}=P\B{X\leqslant x}=\int\limits_{-\infty}^xf\p{t}\d t\]
 
-\[F\p{x,y}=P\B{X\leqslant x,Y\leqslant y}=\int\limits_{-\infty}^x\int\limits_{-\infty}^yf\p{u,v}\d u\d v\]
+\[F\p{x,y}=P\B{X\leqslant x,Y\leqslant y}=\int\limits_{-\infty}^x\int\limits_{-\infty}^yf\p{u,v}\d v\d u\]
 
 \paragraph{性质}
 
@@ -259,39 +261,34 @@ $F\p{x}$、$F\p{x,y}$等
 
 \subsection{换元}
 
-以下都有
-
-\[\p{X,Y}\sim f\p{x,y}\]
-
-其中$g$为单调可导函数
+一维情形设$X$有密度$f_X$，二维情形设$\p{X,Y}$有联合密度$f\p{x,y}$。
 
 \subsubsection{一维}
 
 $Y=g\p{X}$
 
-令$h=g^{-1}$，即$X=h\p{Y}$，其中$h$为单调可导函数（即$g^{-1}$单调可导）
+设$g$在$X$的取值区间上严格单调，逆函数为$h=g^{-1}$。在$g$的值域内，
 
-\[\begin{aligned}
-        F_Y\p{y} & =P\B{Y\leqslant y}                                                      \\
-                 & =P\B{g\p{X}\leqslant y}                    &  & =P\B{X\leqslant h\p{y}} \\
-                 & =F_{g\p{X}}\p{y}                           &  & =F_X\p{h\p{y}}          \\
-                 & =\int\limits_{g\p{X}\leqslant y}f\p{t}\d t
-    \end{aligned}\]
+\[F_Y(y)=P\B{g(X)\le y}=
+    \begin{cases}
+        F_X(h(y)), & g\text{ 递增},\\
+        1-F_X(h(y)), & g\text{ 递减}.
+    \end{cases}\]
 
-\[f_Y\p{y}=F_Y^\prime\p{y}\]
+若$h$连续可导，则$f_Y(y)=f_X(h(y))\abs{h'(y)}$（值域外密度为零）。
 
 \subsubsection{二维}
 
-$Z=g\p{X,Y}$，即$Y=h\p{X,Z}$，其中$h:\forall x\to z\mapsto y=h\p{x,z}$单调可导（用$X$同理）
+设$Z=g\p{X,Y}$，则
 
-\[\begin{aligned}
-        F_Z\p{z}             & =P\B{Z\leqslant z}                                                                                                          \\
-                             & =P\B{g\p{X,Y}\leqslant z}                            &  & =\impint P\B{Y\leqslant h\p{x,z}|X=x}P\B{X=x}\d x                 \\
-                             & =F_{g\p{X,Y}}\p{z}                                                                                                          \\
-                             & =\iint_{g\p{X,Y}\leqslant z}f\p{x,y}\d x\d y                                                                                \\
-        \text{若}X,Y\text{独立} & =P\B{g\p{X,Y}\leqslant z}                            &  & =\impint P\B{Y\leqslant h\p{x,z}}P\B{X=x}\d x                     \\
-                             & =\iint_{g\p{X,Y}\leqslant z}f_X\p{x}f_Y\p{y}\d x\d y &  & =\impint f_X\p{x}\int\limits_{-\infty}^{h\p{x,z}}f_Y\p{y}\d y\d x
-    \end{aligned}\]
+\[F_Z(z)=\iint_{g(x,y)\le z}f(x,y)\d x\d y
+ =\impint P\B{g(x,Y)\le z\mid X=x}f_X(x)\d x.\]
+
+若对每个$x$，$g(x,y)$对$y$严格递增且$g(x,y)=z$有解$y=h(x,z)$，则
+
+\[F_Z(z)=\impint P\B{Y\le h(x,z)\mid X=x}f_X(x)\d x.\]
+
+若$g(x,y)$对$y$严格递减，上式条件事件改为$Y\ge h(x,z)$。若$X,Y$独立，条件概率可直接用$Y$的边缘分布计算。
 
 \[f_Z\p{z}=F_Z^\prime\p{z}\]
 
@@ -386,7 +383,7 @@ $Z=XY$
         \hline
     \end{tblr}\]
 
-二项分布又名伯努利分布
+两点分布$B(1,p)$又名伯努利分布，$n$次独立同成功概率的伯努利试验中成功次数服从二项分布$B(n,p)$。
 
 正态分布又名高斯分布
 
@@ -403,12 +400,14 @@ $n$重伯努利试验：只有两种结果，且每次实验概率相同、相�
 
 \subsection{经验原则}
 
+若$X\sim N(\mu,\sigma^2)$，$\sigma>0$，则
+
 \[P\B{\abs{X-\mu}<k\sigma}=2\Phi_0\p{k}-1\p{k\geqslant0}\]
 
 \[\left\{\begin{aligned}
-        P\B{\abs{X-\mu}<\enspace\sigma}=0.6827 \\
-        P\B{\abs{X-\mu}<2\sigma}=0.9545        \\
-        P\B{\abs{X-\mu}<3\sigma}=0.9973
+        P\B{\abs{X-\mu}<\enspace\sigma}\approx0.6827 \\
+        P\B{\abs{X-\mu}<2\sigma}\approx0.9545        \\
+        P\B{\abs{X-\mu}<3\sigma}\approx0.9973
     \end{aligned}\right.\]
 
 \section{二维连续型随机变量及其密度函数}
@@ -448,7 +447,7 @@ $\p{X,Y}\sim N\p{\mu_X,\mu_Y;\sigma_X^2,\sigma_Y^2;\rho}$
 
 \[Z=aX+bY\sim N\p{a\mu_X+b\mu_Y,a^2\sigma_X^2+b^2\sigma_Y^2}\]
 
-二维正态分布中$X,Y$线性无关即为独立
+二维正态分布中，$X,Y$不相关（$\rho=0$）当且仅当$X,Y$独立。
 
 \part{数理统计}
 
@@ -598,7 +597,7 @@ $X,Y$的协方差矩阵为
 
 \subsection{切比雪夫不等式}
 
-设$X$有有限方差（即有界）
+设$X$有有限方差。
 
 \[\begin{aligned}
                  & \exists \ex, D\p{X};\forall\varepsilon>0                                  \\
@@ -630,53 +629,54 @@ $X,Y$的协方差矩阵为
 
 \subsubsection{切比雪夫大数定律}
 
-设随机变量序列$\B{X_i}$相互独立（可不同分布），且有有限方差，则
+设随机变量序列$\B{X_i}$相互独立，方差有限且$\dfrac1{n^2}\sum_{i=1}^nD(X_i)\to0$（例如各项方差有共同上界），则
 
 \[\begin{aligned}
                  & \forall\varepsilon>0                                                \\
-        \to      & \lim_{n\to\infty}\B{\abs{\bar X-E\p{\bar X}}<\varepsilon}=1         \\
-        \text{或} & \lim_{n\to\infty}\B{\abs{\bar X-E\p{\bar X}}\geqslant\varepsilon}=0
+        \to      & \lim_{n\to\infty}P\B{\abs{\bar X-E\p{\bar X}}<\varepsilon}=1         \\
+        \text{或} & \lim_{n\to\infty}P\B{\abs{\bar X-E\p{\bar X}}\geqslant\varepsilon}=0
     \end{aligned}\]
 
 \subsubsection{辛钦大数定律}
 
-设随机变量序列$\B{X_i}$独立同分布，则有相同的期望$\mu$，则
+设随机变量序列$\B{X_i}$独立同分布，$E\abs{X_1}<\infty$，记$\mu=E(X_1)$，则
 
 \[\begin{aligned}
                  & \forall\varepsilon>0                                        \\
-        \to      & \lim_{n\to\infty}\B{\abs{\bar X-\mu}<\varepsilon}=1         \\
-        \text{或} & \lim_{n\to\infty}\B{\abs{\bar X-\mu}\geqslant\varepsilon}=0
+        \to      & \lim_{n\to\infty}P\B{\abs{\bar X-\mu}<\varepsilon}=1         \\
+        \text{或} & \lim_{n\to\infty}P\B{\abs{\bar X-\mu}\geqslant\varepsilon}=0
     \end{aligned}\]
 
 \subsection{中心极限定理}
 
-\subsubsection{定理}
+\subsubsection{独立随机变量的情形}
 
-设随机变量序列$\B{X_i}$相互独立（可不同分布），期望、方差均存在，则
+设$X_i$相互独立，$\mu_i=E(X_i)$，$s_n^2=\sum_{i=1}^nD(X_i)>0$，各项方差有限。若对每个$\varepsilon>0$满足林德伯格条件
 
-\[\lim_{n\to\infty}\bar X\sim N\p{E\p{\bar X},D\p{\bar X}}\]
+\[\frac1{s_n^2}\sum_{i=1}^n E\left[(X_i-\mu_i)^2
+    \mathbf{1}_{\{\abs{X_i-\mu_i}>\varepsilon s_n\}}\right]\longrightarrow 0,\]
 
-\[\lim_{n\to\infty}\frac{\bar X-E\p{\bar X}}{\sqrt{D\p{\bar X}}}\sim N\p{0,1}\]
+则$\dfrac{\sum_{i=1}^n(X_i-\mu_i)}{s_n}\xrightarrow{d}N(0,1)$，等价地，
 
 \[\lim_{n\to\infty}P\B{\frac{\bar X-E\p{\bar X}}{\sqrt{D\p{\bar X}}}\leqslant x}=\Phi_0\p{x}\]
 
 \subsubsection{列维-林德伯格定理（独立同分布）}
 
-设随机变量序列$\B{X_i}$独立同分布，存在相同的期望$\mu$、方差$\sigma^2$，则
+设随机变量序列$\B{X_i}$独立同分布，期望为$\mu$，方差满足$0<\sigma^2<\infty$，则
 
-\[\lim_{n\to\infty}\bar X\sim N\p{\mu,\frac{\sigma^2}n}\]
+\[\frac{\bar X-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1).\]
 
-\[\lim_{n\to\infty}\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N\p{0,1}\]
+当$n$较大时，$\bar X$近似服从$N\p{\mu,\sigma^2/n}$。
 
 \[\lim_{n\to\infty}P\B{\frac{\bar X-\mu}{\sigma/\sqrt n}\leqslant x}=\Phi_0\p{x}\]
 
 \subsubsection{棣莫弗-拉普拉斯定理（二项分布）}
 
-设随机变量$\eta_n\sim B\p{n,p}$，则
+设$\eta_n\sim B(n,p)$，$0<p<1$固定，则
 
-\[\lim_{n\to\infty}\eta_n\sim N\p{np,np\p{1-p}}\]
+\[\frac{\eta_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1).\]
 
-\[\lim_{n\to\infty}\frac{\eta_n-np}{\sqrt{np\p{1-p}}}\sim N\p{0,1}\]
+当$n$较大时，$\eta_n$近似服从$N\p{np,np(1-p)}$。
 
 \[\lim_{n\to\infty}P\B{\frac{\eta_n-np}{\sqrt{np\p{1-p}}}\leqslant x}=\Phi_0\p{x}\]
 
@@ -753,13 +753,13 @@ $X,Y$的协方差矩阵为
         名称          & 定义                                          & 离散                      & 连续                              \\
         \hline
         $k$阶原点矩     & E\p{X^k}                                    & \sum x_i^kp_i           & \impint x^kf\p{x}\d x           \\
-        $k$阶中心矩     & E\left[{\p{X-\ex}}^k\right]                 & \sum\p{x_i-\bar X}^kp_i & \impint\p{x-\bar X}^kf\p{x}\d x \\
+        $k$阶中心矩     & E\left[{\p{X-\mu}}^k\right]                 & \sum\p{x_i-\mu}^kp_i & \impint\p{x-\mu}^kf\p{x}\d x \\
         $k+l$阶混合原点矩 & E\p{X^kY^l}                                 &                         &                                 \\
         $k+l$阶混合中心矩 & E\left[{\p{X-\ex}}^k{\p{Y-E\p{Y}}}^l\right] &                         &                                 \\
         \hline
     \end{tblr}\]
 
-$k,l\in\snp$
+$k,l\in\snp$，$\mu=\ex$。
 
 1阶原点矩$=\ex$
 
@@ -809,7 +809,7 @@ $k,l\in\snp$
         \end{aligned}                           &
         \textbf{偶函数}\linebreak
         $n=1$时，为柯西分布\linebreak
-        $n$充分大时，为标准正态分布                                                                                                                                                                                                                                                                \\
+        $n\to\infty$时依分布收敛于标准正态分布 \\
                                                                                                                                  &
         \SetCell[c=4]{c}{f\p{x,n}=\frac{\Gamma\p{\frac{n+1}2}}{\sqrt{n\pi}\Gamma\p{\frac n2}}{\p{1+\frac{x^2}n}}^{-\frac{n+1}2}} &                             &                                                                                                                       \\
         \SetCell[r=2]{c}{F分布$F\sim F\p{m,n}$}                                                                                    & \brl{\frac n{n-2}}{\p{n>2}} & \begin{gathered}\frac{m+n-2}{m{\p{n-2}}^2}\\\cdot\frac{2n^2}{n-4}\\\p{n>4}\end{gathered} &
@@ -875,9 +875,9 @@ $k,l\in\snp$
 \subsubsection{极大似然估计}
 
 \begin{enumerate}
-    \item [$\theta_i$] 估计量（即分布的未知参数）
+    \item [$\theta_i$] 待估参数
     \item [$p$] $\p{x;\theta_1,\theta_2,\cdots}X_1,X_2,\cdots$的分布律或密度函数
-    \item [$L$] $\p{\theta_1,\theta_2,\cdots}=L\p{x_1,x_2,\cdots;\theta_1,\theta_2,\cdots}$ 似然函数（样本联合分布函数）
+    \item [$L$] $\p{\theta_1,\theta_2,\cdots}=L\p{x_1,x_2,\cdots;\theta_1,\theta_2,\cdots}$ 似然函数（固定样本观测值，将联合概率质量或联合密度视为参数的函数）
 \end{enumerate}
 
 设$X_1,X_2,\cdots$为分布$F\p{\theta_1,\theta_2,\cdots}$的简单随机样本
@@ -886,15 +886,15 @@ $k,l\in\snp$
 
 \[L\p{x_1,x_2,\cdots;\theta_1,\theta_2,\cdots}=\prod p\p{x_i;\theta_1,\theta_2,\cdots}\]
 
-调整估计量$\theta_i$，令似然函数$L\p{\theta_1,\theta_2,\cdots}$取极大值
+在参数空间内选取$\theta_i$，令似然函数$L\p{\theta_1,\theta_2,\cdots}$取极大值
 
 \[L\p{x_1,x_2,\cdots;\hat\theta_1,\hat\theta_2,\cdots}=\max\B{L\p{x_1,x_2,\cdots;\theta_1,\theta_2,\cdots}}\]
 
-则此时估计值为$\hat\theta_i=\hat\theta_i\p{x_1,x_2,\cdots}$
+则$\hat\theta_i(x_1,x_2,\ldots)$为估计值，相应的估计量为$\hat\theta_i(X_1,X_2,\ldots)$。
 
 \[\ln L\p{\theta_1,\theta_2,\cdots}=\sum\ln p\p{x_i;\theta_1,\theta_2,\cdots}\]
 
-令每个偏导为$0$即可求驻点（若只有一个估计量则直接求导）
+在参数空间内部可令对数似然的各偏导数为$0$求驻点；求最大值还需检查边界。
 
 \[\frac\partial{\partial\theta_i}\ln L\p{\theta_1,\theta_2,\cdots}=0\]
 
@@ -935,7 +935,7 @@ $\hat\theta_1,\hat\theta_2$均为$\theta$的无偏估计，均方误差准则就
 
 \begin{enumerate}
     \item [$\theta$] 未知参数
-    \item [$T$] 已知参数
+    \item [$T$] 由样本计算的统计量
     \item [$F$] 已知分布且与$\theta$无关
     \item [$I\p{T,\theta}$] 枢轴变量，服从分布$F$
     \item [$\alpha$] $\in\p{0,1}$显著性水平（通常取值为$0.05$或$0.01$）
@@ -953,29 +953,31 @@ $\p{\hat\theta_1,\hat\theta_2}$是$\theta$的置信水平为$1-\alpha$的（双�
 
 \begin{enumerate}
     \item [$H_0$] 原假设（零假设）
-    \item [$H_1$] 备择假设（取原假设的逆命题）
+    \item [$H_1$] 备择假设，与原假设的参数集合互不相交
     \item [弃真错误] （第一类错误、$\alpha$错误）$H_0$为真，且被拒绝
-    \item [纳伪错误] （第二类错误、$\beta$错误）$H_0$为假，且被接受
-    \item [$\alpha$] $P\B{\p{x_1,x_2,\cdots,x_n\in W}|H_0\text{为真}}$或$P_{\theta\in\Theta_W}\B{H_0\text{为真}}$；显著性水平、弃真错误的概率
-    \item [$\beta$] $P\B{\p{x_1,x_2,\cdots,x_n\in D}|H_0\text{为假}}$或$P_{\theta\in\Theta_D}\B{H_0\text{为假}}$；纳伪错误的概率
+    \item [纳伪错误] （第二类错误、$\beta$错误）$H_0$为假，且未被拒绝
+    \item [$\alpha$] 显著性水平；对$H_0$的参数集合$\Theta_0$，要求$\sup_{\theta\in\Theta_0}P_\theta\B{(X_1,\ldots,X_n)\in W}\le\alpha$
+    \item [$\beta(\theta)$] 第二类错误概率；对$H_1$的参数$\theta\in\Theta_1$，$\beta(\theta)=P_\theta\B{(X_1,\ldots,X_n)\in D}$
     \item [$W$] 拒绝域；若统计量的值属于拒绝域，则拒绝$H_0$
-    \item [$D$] 接受域；若统计量的值属于接受域，则接受$H_0$
+    \item [$D$] 非拒绝域；若观测值属于该域，则不拒绝$H_0$
 \end{enumerate}
+
+对给定的真实参数，记$p_0=P_\theta(W)$（$H_0$为真时）、$\beta=\beta(\theta)$（$H_1$为真时）。则
 
 \begin{center}
     \begin{tblr}{colspec={c|c|c},hlines}
         \SetCell[r=2]{c}决策 & \SetCell[c=2]{c}总体情况 &                 \\
                            & $H_0$为真              & $H_0$为假         \\
-        接受$H_0$            & 正确$\p{1-\alpha}$     & 纳伪$\p{\beta}$   \\
-        拒绝$H_0$            & 弃真$\p{\alpha}$       & 正确$\p{1-\beta}$
+        不拒绝$H_0$          & 正确$\p{1-p_0}$        & 纳伪$\p{\beta}$   \\
+        拒绝$H_0$            & 弃真$\p{p_0}$       & 正确$\p{1-\beta}$
     \end{tblr}
 \end{center}
 
-$H_0:\theta=\theta_0$时，选择双侧检验（拒绝两侧偏离$\theta_0$的值）
+$H_1:\theta\ne\theta_0$时，通常选择双侧检验（拒绝两侧偏离$\theta_0$的值）。
 
-$H_0:\theta>\theta_0$时，选择左侧检验（拒绝左侧远小于$\theta_0$的值）
+$H_1:\theta<\theta_0$时，若统计量随参数增大而倾向于增大，选择左侧检验。
 
-$H_0:\theta<\theta_0$时，选择右侧检验（拒绝右侧远大于$\theta_0$的值）
+$H_1:\theta>\theta_0$时，在同样条件下选择右侧检验。
 
 \begin{figure}[H]
     \centering
@@ -1086,7 +1088,7 @@ $H_0:\theta<\theta_0$时，选择右侧检验（拒绝右侧远大于$\theta_0$�
     \mu_X-\mu_Y=\delta            & \SetCell[r=3]{c}{$\sigma_X^2,\sigma_Y^2$\linebreak 已知} & \SetCell[r=3]{c}U=\frac{\p{\bar X-\bar Y}-\delta}{\sqrt{\dfrac{\sigma_X^2}m+\dfrac{\sigma_Y^2}n}} & \SetCell[r=3]{c}N\p{0,1}      & \abs u\geqslant u_{\alpha/2}                                                                     \\
     \mu_X-\mu_Y\leqslant\delta    &                                                        &                                                                                                   &                               & u\geqslant u_{\alpha}                                                                            \\
     \mu_X-\mu_Y\geqslant\delta    &                                                        &                                                                                                   &                               & u\leqslant-u_{\alpha}                                                                            \\
-    \mu_X-\mu_Y=\delta            & \SetCell[r=3]{c}{$\sigma_X^2,\sigma_Y^2$\linebreak 未知} & \SetCell[r=3]{c}T=\frac{\p{\bar X-\bar Y}-\delta}{S_\omega\cdot\sqrt{\dfrac1m+\dfrac1n}}          & \SetCell[r=3]{c}t\p{m+n-2}    & \abs t\geqslant t_{\alpha/2}\p{m+n-2}                                                            \\
+    \mu_X-\mu_Y=\delta            & \SetCell[r=3]{c}{$\sigma_X^2=\sigma_Y^2$\linebreak 未知} & \SetCell[r=3]{c}T=\frac{\p{\bar X-\bar Y}-\delta}{S_\omega\cdot\sqrt{\dfrac1m+\dfrac1n}}          & \SetCell[r=3]{c}t\p{m+n-2}    & \abs t\geqslant t_{\alpha/2}\p{m+n-2}                                                            \\
     \mu_X-\mu_Y\leqslant\delta    &                                                        &                                                                                                   &                               & t\geqslant t_{\alpha}\p{m+n-2}                                                                   \\
     \mu_X-\mu_Y\geqslant\delta    &                                                        &                                                                                                   &                               & t\leqslant-t_{\alpha}\p{m+n-2}                                                                   \\
     \sigma_X^2=\sigma_Y^2         & \SetCell[r=3]{c}{$\mu_X,\mu_Y$\linebreak 已知}           & \SetCell[r=3]{c}F=\frac{\sum\limits_{i=1}^m\p{X_i-\mu_X}^2/m}{\sumin\p{Y_i-\mu_Y}^2/n}            & \SetCell[r=3]{c}F\p{m,n}      & \brl{F\geqslant F_{\alpha/2}\p{m,n}\text{或}}{F\leqslant F_{1-\alpha/2}\p{m,n}}                   \\

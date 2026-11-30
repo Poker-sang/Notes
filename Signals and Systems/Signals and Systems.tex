@@ -82,15 +82,15 @@
 
 \subsection{能量信号}
 
-能量为有限值的信号
+能量满足$0<E<\infty$的信号
 
-\[E=\impint f^2\p{t}\d t\]
+\[E=\impint \abs{\ft}^2\d t\]
 
 \subsection{功率信号}
 
-功率为有限值的信号
+时间平均功率满足$0<P<\infty$的信号
 
-\[P=\lim_{T\to\infty}\frac1{2T}\int_{-T}^Tf^2\p{t}\d t\]
+\[P=\lim_{T\to\infty}\frac1{2T}\int_{-T}^T\abs{\ft}^2\d t\]
 
 \section{时间信号}
 
@@ -105,7 +105,7 @@
 \subsubsection{复指数信号}
 
 \[s=\alpha+\j\omega\]
-\[\ft=k\e^{st}=k\e^\alpha\p{\cos\omega t+\j\sin\omega t}\]
+\[\ft=k\e^{st}=k\e^{\alpha t}\p{\cos\omega t+\j\sin\omega t}\]
 
 \paragraph{欧拉公式}
 
@@ -179,11 +179,8 @@
 
 \subsubsection{单位冲激信号（狄拉克函数）}
 
-\[\delta\p{t}=
-    \left\{\begin{aligned}
-        +\infty &  & t=0    \\
-        0       &  & t\neq0
-    \end{aligned}\right.\]
+单位冲激$\delta$是分布，对任意光滑且有紧支撑的测试函数$\varphi$满足
+\[\impint\delta\p{t}\varphi\p{t}\d t=\varphi\p{0}.\]
 
 \[\int_{0_-}^{0_+}\delta\p{t}\d t=1\]
 
@@ -228,13 +225,13 @@
 
 \[u_t=Li_t^\prime\]
 
-\[u_C\p{0_-}=u_C\p{0_+}\]
+无冲激电压时，电感电流连续，即$i_L\p{0_-}=i_L\p{0_+}$。
 
 \subsection{电容}
 
 \[i_t=Cu_t^\prime\]
 
-\[i_L\p{0_-}=i_L\p{0_+}\]
+无冲激电流时，电容电压连续，即$u_C\p{0_-}=u_C\p{0_+}$。
 
 \section{LTI电路}
 
@@ -250,13 +247,13 @@ $e\p{t}$或$\ft$
 
 $r\p{t}$或$y\p{t}$
 
-\paragraph{系统函数（系统冲激响应）}
+\paragraph{系统冲激响应}
 
 $h\p{t}$
 
-\paragraph{系统输入关系}
+\paragraph{输入、零状态响应与全响应}
 
-\[\ft\ast h\p{t}=y\p{t}\]
+\[y_f\p{t}=\ft\ast h\p{t},\qquad y\p{t}=y_x\p{t}+y_f\p{t}\]
 
 \paragraph{自由响应（固有响应）}
 
@@ -301,12 +298,13 @@ $r\p{t}=r_h\p{t}+r_p\p{t}=r_{zi}\p{t}+r_{zs}\p{t}$
 
 \subsection{全响应分解}
 
+若第$k$个不同的特征根$\alpha_k$具有重数$m_k$，令$P_k$、$P_{zi,k}$、$P_{zs,k}$为次数至多$m_k-1$的多项式。则
 \[\begin{aligned}
         r\p{t}
-         & =\underbrace{\sum_{k=1}^nA_k\e^{\alpha_kt}}_\text{自由响应}
-        +\underbrace{B\p{t}}_\text{强迫响应}                                 \\
-         & =\underbrace{\sum_{k=1}^nA_{zik}\e^{\alpha_kt}}_\text{零输入响应}
-        +\underbrace{\sum_{k=1}^nA_{zsk}\e^{\alpha_kt}+B\p{t}}_\text{零状态响应}
+         & =\underbrace{\sum_k P_k(t)\e^{\alpha_kt}}_\text{自由响应}
+        +\underbrace{B\p{t}}_\text{强迫响应} \\
+         & =\underbrace{\sum_k P_{zi,k}(t)\e^{\alpha_kt}}_\text{零输入响应}
+        +\underbrace{\sum_k P_{zs,k}(t)\e^{\alpha_kt}+B\p{t}}_\text{零状态响应}
     \end{aligned}\]
 
 \part{卷积}
@@ -385,7 +383,7 @@ $r\p{t}=r_h\p{t}+r_p\p{t}=r_{zi}\p{t}+r_{zs}\p{t}$
         a_n       & =c_n\cos\varphi_n        \\
         b_n       & =-c_n\sin\varphi_n       \\
         c_n       & =\sqrt{a_n^2+b_n^2}      \\
-        \varphi_n & =-\arctan\frac{b_n}{a_n}
+        \varphi_n & =\operatorname{atan2}(-b_n,a_n)\quad(c_n>0)
     \end{aligned}\]
 
 \paragraph{奇函数性质}$\ft=-f\p{-t}\implies a_n=0$
@@ -436,7 +434,7 @@ $r\p{t}=r_h\p{t}+r_p\p{t}=r_{zi}\p{t}+r_{zs}\p{t}$
         0 &  & \frac\tau2<\abs{t} & \leqslant\frac T2
     \end{aligned}\right.\]
 
-\[a_n=c_n=\frac{2E\tau}TSa\p{\frac{n\omega\tau}2}\]
+\[a_n=\frac{2E\tau}TSa\p{\frac{n\omega\tau}2}\quad(n\geqslant0),\qquad c_n=\abs{a_n}\quad(n\geqslant1)\]
 
 \[b_n=0\]
 
@@ -465,7 +463,7 @@ $\abs{\fw}\sim\omega$
 
 \paragraph{相位谱}
 
-$\abs{\varphi\p{\omega}}\sim \omega$
+$\varphi\p{\omega}=\arg\fw$随$\omega$的变化（$\fw\neq0$）
 
 \subsection{频带宽度}
 
@@ -590,7 +588,7 @@ $\abs{\varphi\p{\omega}}\sim \omega$
 
 \subsubsection{频域微分特性}
 
-\[\fourier{\p{\j t}^n\cdot\ft}=F^{\p{n}}\p{\omega}\]
+\[\fourier{\p{-\j t}^n\cdot\ft}=F^{\p{n}}\p{\omega}\]
 
 \subsubsection{时域积分特性}
 
@@ -644,7 +642,7 @@ $p\p{t}$角频率（抽样频率）为$\omega_s$，周期（抽样周期）为$T
 
 \paragraph{矩形脉冲（自然）抽样}
 
-\[\delta_T\p{t}=\sumsz\delta\p{t-nT_s}\]
+\[p\p{t}=E\sumsz g_\tau\p{t-nT_s}\qquad(0<\tau\leqslant T_s)\]
 
 \[P_n=\frac{E\tau}{T_s}Sa\p{\frac{n\omega_s\tau}2}\]
 
@@ -652,13 +650,9 @@ $p\p{t}$角频率（抽样频率）为$\omega_s$，周期（抽样周期）为$T
 
 \subsubsection{时域抽样定理}
 
-\paragraph{奈奎斯特频率}
-
-\[f_s\geqslant2f_m\]
-
-\paragraph{奈奎斯特周期}
-
-\[T_s\leqslant\frac1{2f_m}\]
+设信号的最高频率为$f_m$，奈奎斯特采样率为$2f_m$。要保证对含带边纯音的任意带限信号均能重建，应取
+\[f_s>2f_m,\qquad T_s<\frac1{2f_m}.\]
+若带边无谱线且频谱副本只在端点相接，则可取等号。
 
 \subsubsection{LTI系统的频域分析}
 
@@ -772,7 +766,8 @@ $s=\sigma+\j\omega$
 
 \subsubsection{终值定理}
 
-\[\lim_{t\to+\infty}\ft=f\p{+\infty}=\lim_{s\to0}s\fs\]
+对因果信号的有理变换，若$s\fs$的全部极点均在开左半平面，则
+\[\lim_{t\to+\infty}\ft=\lim_{s\to0^+}s\fs\]
 
 \section{拉普拉斯逆变换}
 
@@ -829,7 +824,7 @@ $s=\sigma+\j\omega$
 \[\sum_{i=0}^na_iy^{\p{i}}\p{t}
     =\sum_{i=0}^nb_if^{\p{i}}\p{t}\]
 
-\paragraph{拉普拉斯变换后}
+\paragraph{拉普拉斯变换后} 假设输入在$t<0$时为零。
 
 \[\underbrace{a_0Y\p{s}}_{\laplace{a_0y\p{t}}}
     +\underbrace{a_1\left[{sY\p{s}-y\p{0_-}}\right]}_{\laplace{a_1y^\prime\p{t}}}
@@ -838,7 +833,7 @@ $s=\sigma+\j\omega$
     +\underbrace{b_1s\fs}_{\laplace{b_1f^\prime\p{t}}}
     +\underbrace{b_2s^2\fs}_{\laplace{b_2f^{\prime\prime}\p{t}}}\]
 
-\[\sum_{i=0}^na_i\p{s^iY\p{s}+\sum_{j=0}^{i-1}s^{i-1-j}y^{\p{j}}\p{0_-}}
+\[\sum_{i=0}^na_i\p{s^iY\p{s}-\sum_{j=0}^{i-1}s^{i-1-j}y^{\p{j}}\p{0_-}}
     =\sum_{i=0}^nb_is^i\fs\]
 
 \paragraph{全响应}
@@ -897,7 +892,7 @@ $U_s$为两端电势差
 
 \subsection{LTI系统的复频域分析}
 
-\[Y_f\p{s}=\fourier{y_f\p{t}}=\fs H\p{s}\]
+\[Y_f\p{s}=\laplace{y_f\p{t}}=\fs H\p{s}\]
 
 \section{零极点}
 
@@ -913,45 +908,23 @@ $U_s$为两端电势差
 
 \subsection{系统稳定性}
 
-稳定系统充要条件（绝对可积条件）
+有界输入有界输出（BIBO）稳定的充要条件是冲激响应绝对可积：
+\[\impint\abs{h\p{t}}\d t<+\infty.\]
+若冲激响应含有限系数的直接通路冲激，只需对其余的普通函数部分检查绝对可积性。对因果有理系统（分子次数不高于分母），BIBO稳定的充要条件是约分后的所有极点均在开左半平面。虚轴上即使只有简单极点也会破坏BIBO稳定性。
 
-\[\impint\abs{h\p{t}}\d t<+\infty\]
-
-\subsubsection{不稳定系统}
-
-存在极点的实部大于等于0
-
-\[\exists p_i,\sigma_{p_i}\geqslant0\]
-
-或
-
-存在多阶极点的实部等于0
-
-\[\exists p_i=p_j\to\sigma_{p_i}=0\]
-
-\subsubsection{临界稳定系统}
-
-所有极点实部都小于等于0
-
-\[\forall p_i=p_j\to\sigma_{p_i}\leqslant0\]
-
-并且
-
-极点的实部等于0的都是一阶极点
-
-\[\forall\sigma_{p_i}=\sigma_{p_j}=0;p_i=p_j\to i=j\]
-
-\subsubsection{稳定系统}
-
-所有极点实部都小于0
-
-\[\forall p_i,\sigma_{p_i}<0\]
+\subsubsection{自由响应的稳定性}
+按特征根对常系数标量微分方程的自由响应分类：
+\begin{itemize}
+    \item 全部特征根实部小于零时，自由响应趋于零，系统渐近稳定。
+    \item 至少有一个虚轴特征根，虚轴特征根均为单根，其余特征根实部小于零时，自由响应有界，系统临界稳定。
+    \item 存在实部为正的特征根，或虚轴上存在重根时，有些初态产生无界自由响应。
+\end{itemize}
 
 \section{频响特性}
 
 系统稳定时，令$s=\j\omega$（即退化为傅里叶变换后的频域响应）
 
-\[H\p{\omega}=\abs{H\p{\omega}}\varphi\p{\omega}\]
+\[H\p{\omega}=\abs{H\p{\omega}}\e^{\j\varphi\p{\omega}}\]
 
 \paragraph{幅频特性}$\abs{H\p{\omega}}$
 
@@ -1071,7 +1044,11 @@ $-$表示$\abs{z}\geqslant0$
 
 \subsubsection{序列平移特性}
 
-\[\ztrans{f\p{k+k_0}}=z^{k_0}\fz\p{\abs{z}>R_{f1}}\]
+单边变换从$k=0$起求和。设$m$为正整数，则提前$m$拍时要扣除移出求和区间的样值：
+\[\ztrans{f\p{k+m}}=z^m\left[\fz-\sum_{r=0}^{m-1}f(r)z^{-r}\right].\]
+延迟$m$拍时应加上移入的历史样值：
+\[\ztrans{f\p{k-m}}=z^{-m}\fz+\sum_{r=0}^{m-1}f(r-m)z^{-r}.\]
+对因果序列，最后一式的有限和为零。
 
 \subsubsection{Z域微分特性}
 
@@ -1079,7 +1056,7 @@ $-$表示$\abs{z}\geqslant0$
 
 \subsubsection{序列卷积特性}
 
-\[\ztrans{f\ast g}=\ztrans{g}\cdot\ztrans{g}\p{\abs{z}>\max\p{{R_{f1},R_{f2}}}}\]
+对因果序列，$\ztrans{f\ast g}=\ztrans{f}\cdot\ztrans{g}$，至少在$\abs{z}>\max\p{R_{f1},R_{f2}}$内成立。
 
 \subsubsection{初值定理}
 
@@ -1087,7 +1064,8 @@ $-$表示$\abs{z}\geqslant0$
 
 \subsubsection{终值定理}
 
-\[f\p{\infty}=\lim_{z\to1}\p{z-1}\fz\]
+对因果序列的有理变换，若$\p{1-z^{-1}}\fz$的全部极点均在单位圆内，则
+\[\lim_{k\to\infty}\fk=\lim_{z\to1^+}\p{1-z^{-1}}\fz.\]
 
 \section{Z逆变换}
 
@@ -1115,7 +1093,7 @@ $-$表示$\abs{z}\geqslant0$
 可分解为：
 
 \[\fz=\frac{\mathcal P_m\p{z^{-1}}}{{\p{1-uz^{-1}}}^r\cdot\prod\limits_{i=1}^{n-r}\p{1-p_iz^{-1}}}
-    =\sum_{j=1}^r\frac{q_j}{{\p{1-p_1z^{-1}}}^j}+\sum_{i=1}^{n-r}\frac{k_i}{1-p_iz^{-1}}\]
+    =\sum_{j=1}^r\frac{q_j}{{\p{1-uz^{-1}}}^j}+\sum_{i=1}^{n-r}\frac{k_i}{1-p_iz^{-1}}\]
 
 \[\left\{\begin{aligned}
         q_j & =\left.\frac1{{\p{-u}^{r-j}}\p{r-j}!}{\p{\frac\d{\d\p{z^{-1}}}}}^{r-j}\left[{\p{1-uz^{-1}}}^r\fz\right]\right|_{z=u} &  & 1\leqslant j\leqslant r   \\
@@ -1181,46 +1159,21 @@ $y_f\p{t}=\iztrans{Y_f\p{z}}$
 
 \paragraph{极点}$p_i$
 
-\[R_f>\max\left\{z_i\right\}\]
+若系统因果且$H(z)$为有理函数，收敛域位于约分后最外极点之外。存在极点时，
+\[R_f=\max_i\abs{p_i},\qquad \abs{z}>R_f.\]
 
 \subsection{系统稳定性}
 
-稳定系统充要条件（绝对可积条件）
+有界输入有界输出（BIBO）稳定的充要条件是冲激响应绝对可和：
+\[\sum_{k\in\sz}\abs{h\p{k}}<+\infty.\]
+等价地，$H(z)$的收敛域包含单位圆。对因果有理系统，BIBO稳定的充要条件是约分后的所有极点满足$\abs{p_i}<1$，即外部收敛域的内半径$R_f<1$。
 
-\[\sum_{k\in\sz}\abs{h\p{k}}<+\infty\]
-
-\subsubsection{不稳定系统}
-
-有极点均在单位圆外
-
-\[\exists p_i\to\abs{p_i}>1\]
-
-或
-
-存在多阶段极点在单位圆上
-
-\[\exists p_i=p_j\to\abs{p_i}=1\]
-
-\subsubsection{临界稳定系统}
-
-所有极点都位于单位圆内
-
-\[\forall p_i\to\abs{p_i}\leqslant1\]
-
-并且
-
-位于单位圆上的极点都是一阶极点
-
-\[\forall\abs{p_i}=\abs{p_j}=1;p_i=p_j\to i=j\]
-
-\subsubsection{稳定系统}
-
-$H\p{z}$的收敛域包含单位圆（即所有极点均在单位圆内）
-
-\[R_f>1\]
-
-或（等价于）
-
-\[\forall p_i\to\abs{p_i}<1\]
+\subsubsection{自由响应的稳定性}
+按特征根对常系数标量差分方程的自由响应分类：
+\begin{itemize}
+    \item 所有特征根都在单位圆内时，自由响应趋于零，系统渐近稳定。
+    \item 至少有一个单位圆上的特征根，圆上特征根均为单根，其余特征根均在单位圆内时，系统临界稳定。
+    \item 存在单位圆外的特征根，或单位圆上存在重根时，有些初态产生无界自由响应。
+\end{itemize}
 
 \end{document}

@@ -85,13 +85,13 @@
 
 例如在吴恩达机器学习课程\cite{2}里反向传播算法中，运用了线性代数的知识进行运算：
 
-\begin{definition}[对数似然代价函数]
-    \[J\left(\theta\right)=y\ln h_\theta\left(x\right)+\left(1+y\right)\ln\left(1-h_\theta\left(x\right)\right)\]
+\begin{definition}[二分类负对数似然损失]
+    \[J\left(\theta\right)=-y\ln h_\theta\left(x\right)-\left(1-y\right)\ln\left(1-h_\theta\left(x\right)\right)\]
 \end{definition}
 
 
-\begin{definition}[对数似然代价函数]
-    \[h_\theta\left(x\right)=\sum_i\theta_ix_i=
+\begin{definition}[线性预测值与预测概率]
+    \[h_\theta(x)=g(z),\qquad z=\sum_i\theta_ix_i=
         \begin{bmatrix}\theta_1&\theta_2&\cdots&\theta_n\end{bmatrix}
         \begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}\]
 \end{definition}
@@ -268,8 +268,8 @@
     \[\begin{aligned}
                      & A,B\text{等价},B,C\text{等价}                                 \\
             \implies & P_1AQ_1=B,P_2BQ_2=C                                           \\
-            \implies & P_2^{-1}\left(P_1^{-1}AQ_1^{-1}\right)Q_2^{-1}=C              \\
-            \implies & \left(P_2^{-1}P_1^{-1}\right)A\left(Q_1^{-1}Q_2^{-1}\right)=C \\
+            \implies & P_2\left(P_1AQ_1\right)Q_2=C              \\
+            \implies & \left(P_2P_1\right)A\left(Q_1Q_2\right)=C \\
             \implies & A,C\text{等价}
         \end{aligned}\]\end{proof}
 
@@ -417,9 +417,7 @@
             \implies & P^{-1}AP=B                                \\
             \implies & \det\left(P^{-1}AP\right)=\det B          \\
             \implies & \det P^{-1}\cdot\det A\cdot\det P =\det B \\
-            \implies & \det A=\det B                             \\
-            \implies & \lambda A=\lambda B                       \\
-                     & {\rm tr}A={\rm tr}B
+            \implies & \det A=\det B
         \end{aligned}\]
 \end{proof}
 
@@ -450,7 +448,7 @@
                      & \exists A^{-1},B^{-1}      \\
             \implies & B^{-1}                     \\
             =        & \left(P^{-1}AP\right)^{-1} \\
-            =        & PA^{-1}P^{-1}              \\
+            =        & P^{-1}A^{-1}P              \\
             \implies & A^{-1}\sim B^{-1}
         \end{aligned}\]
 \end{proof}
@@ -481,13 +479,11 @@
 \begin{theorem}[方阵可对角化充要条件是$A$有$n$个线性无关特征向量]
     \[A\sim\Lambda\iff\text{全体线性无关}\vec{\rm p}\text{数}=n\]
 
-    若设$r=\lambda$重数，
+    设特征多项式在所讨论的数域内分裂，$r_\lambda$ 为特征值 $\lambda$ 的代数重数。
 
-    又$R\left(A-\lambda E\right)=\lambda$对应线性无关${\vec{\rm p}}$数，
+    $\lambda$ 对应的特征空间维数为 $n-R(A-\lambda E)$，故
 
-    即：
-
-    \[A\sim\Lambda\iff R\left(A-\lambda E\right)=n-r\]
+    \[A\sim\Lambda\iff \text{对每个特征值 }\lambda,\quad R(A-\lambda E)=n-r_\lambda\]
 \end{theorem}
 
 \begin{proof}
@@ -500,14 +496,14 @@
             AP
             =         & \begin{bmatrix}A\p_1 & A\p_2 & \cdots & A\p_n\end{bmatrix}                         \\
             =         & \begin{bmatrix}\lambda_1\p_1 & \lambda_2\p_2 & \cdots & \lambda_n\p_n\end{bmatrix} \\
-            =         & \begin{bmatrix}
+            =         & \begin{bmatrix}\p_1&\p_2&\cdots&\p_n\end{bmatrix}
+            \begin{bmatrix}
                             \lambda_1 &           &        &           \\
                                       & \lambda_2 &        &           \\
                                       &           & \ddots &           \\
                                       &           &        & \lambda_n
-                        \end{bmatrix}
-            \begin{bmatrix}\p_1&\p_2&\cdots&\p_n\end{bmatrix}                                              \\
-            =         & \Lambda P                                                                          \\
+                        \end{bmatrix} \\
+            =         & P\Lambda \\
             \text{又} & \begin{bmatrix}\p_1&\p_2&\cdots&\p_n\end{bmatrix}\text{线性无关}                   \\
             \implies  & \exists P^{-1}                                                                     \\
             \implies  & P^{-1}AP=\Lambda                                                                   \\
@@ -518,9 +514,9 @@
     \[\def \p {\vec{\rm p}}
         \begin{aligned}
             A\sim\Lambda
-            \implies  & AP=\Lambda P                                                                                    \\
+            \implies  & AP=P\Lambda                                                                                    \\
             \implies  & AP=\begin{bmatrix}A\p_1 & A\p_2 & \cdots & A\p_n\end{bmatrix}                                   \\
-            =         & \Lambda P=\begin{bmatrix}\lambda_1\p_1 & \lambda_2\p_2 & \cdots & \lambda_n\p_n\end{bmatrix}    \\
+            =         & P\Lambda=\begin{bmatrix}\lambda_1\p_1 & \lambda_2\p_2 & \cdots & \lambda_n\p_n\end{bmatrix}    \\
             \text{又} & \exists P^{-1}                                                                                  \\
             \implies  & \begin{bmatrix}\p_1&\p_2&\cdots&\p_n\end{bmatrix}\text{线性无关且为特征向量}                    \\
                       & \begin{bmatrix}\lambda_1 & \lambda_2 & \ddots & \lambda_n\end{bmatrix}\text{是}A\text{的特征值}
