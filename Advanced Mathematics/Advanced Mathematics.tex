@@ -734,12 +734,14 @@ $\d\sigma=\d x\d y$
 
 \subsubsection{广义极坐标变换}
 
+设 $ab\ne0$，$r\ge0$，$D^\prime$ 为 $D$ 对应的参数区域，除边界外每点只计一次。
+
 \[\left\{\begin{aligned}
         x & =x_0+ar\cos\theta \\
         y & =y_0+br\sin\theta
-    \end{aligned}\right.\implies\\
+    \end{aligned}\right.\implies
     \iint_Df\p{x,y}\d x\d y=
-    \iint_Df\p{x,y}abr\d r\d\theta\]
+    \iint_{D^\prime}f\p{x_0+ar\cos\theta,y_0+br\sin\theta}\abs{ab}r\d r\d\theta\]
 
 \subsection{三重积分}
 
@@ -1483,16 +1485,6 @@ $D$算子：
 
 \subsection{运算关系}
 
-\[\left.\begin{aligned}
-        \sum a_n \\
-        \sum b_n
-    \end{aligned}\right\}
-    \implies
-    \left\{\begin{aligned}
-         & \sum\p{a_n+b_n} \\
-         & \sum a_nb_n
-    \end{aligned}\right.\]
-
 收敛 + 收敛 = 收敛
 
 收敛 + 发散 = 发散
@@ -1505,7 +1497,9 @@ $D$算子：
 
 条件收敛 + 条件收敛 = 收敛（不确定条件还是绝对）
 
-绝对收敛 $\times$ 条件收敛 = 绝对收敛
+逐项相乘时，若 $\sum a_n$ 绝对收敛，$\sum b_n$ 收敛，则 $\B{b_n}$ 有界，故 $\sum a_nb_n$ 绝对收敛。
+
+两个条件收敛的级数逐项相乘未必收敛。例如，取 $a_n=b_n=\frac{\p{-1}^n}{\sqrt n}$，则 $\series1 a_nb_n=\series1\frac1n$ 发散。
 
 \subsection{无穷大比较}
 

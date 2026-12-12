@@ -573,13 +573,13 @@ $\varphi\p{\omega}=\arg\fw$随$\omega$的变化（$\fw\neq0$）
 \paragraph{频谱搬移}
 
 \[\fourier{\ft\cos\omega_0t}
-    =\fourier{\frac\ft2\p{\e^{\j\omega t}+\e^{-\j\omega t}}}
+    =\fourier{\frac\ft2\p{\e^{\j\omega_0t}+\e^{-\j\omega_0t}}}
     =\frac12\p{F\p{\omega+\omega_0}+F\p{\omega-\omega_0}}\]
 
 下式不常用
 
 \[\fourier{\ft\sin\omega_0t}
-    =\fourier{\frac\ft{2\j}\p{\e^{\j\omega t}-\e^{-\j\omega t}}}
+    =\fourier{\frac\ft{2\j}\p{\e^{\j\omega_0t}-\e^{-\j\omega_0t}}}
     =\frac\j2\p{F\p{\omega+\omega_0}-F\p{\omega-\omega_0}}\]
 
 \subsubsection{时域微分特性}
@@ -721,8 +721,9 @@ $s=\sigma+\j\omega$
 
 \subsubsection{时移特性}
 
-\[\laplace{f\p{t-t_0}}=\e^{-st_0}\fs\p{t_0\geqslant0}
-    \p{\sigma>\sigma_1}\]
+\[\laplace{f\p{t-t_0}u\p{t-t_0}}=\e^{-st_0}\fs\p{t_0\geqslant0,\ \sigma>\sigma_1}\]
+
+若 $f$ 为因果信号，则可省略 $u\p{t-t_0}$。
 
 \subsubsection{复频域平移特性}
 

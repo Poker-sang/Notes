@@ -211,19 +211,13 @@
     \[A\cdot B=\sum_i\sum_ja_{ij}b_{ij}\]
 \end{definition}
 
-\paragraph{无零元}
-
-\paragraph{无幺元}
-
-\paragraph{无逆元}
+内积的结果是标量，不能再与矩阵取内积。因此这里不讨论结合律、零元、幺元和逆元。
 
 \paragraph{数乘}$\p{\lambda A}\cdot B=\lambda\p{A\cdot B}$
 
 \paragraph{交换律}$A\cdot B=B\cdot A$
 
 \paragraph{分配律}$\p{A+B}\cdot C=A\cdot C+B\cdot C$
-
-\paragraph{不满足结合律}$A\cdot\p{B\cdot C}\neq\p{A\cdot B}\cdot C$
 
 \paragraph{不满足消去律}$A\cdot B=A\cdot C\centernot\implies B=C$
 
@@ -809,12 +803,11 @@ $\pv_i$是特征值$\lambda_i$的特征向量（不唯一）
         r\p{A}\geqslant A\text{的非零特征值个数}\\
         \mathrm{tr}A=\sum\lambda_i\\
         \det A=\prod\lambda_i\\
-        \begin{aligned}
-            \lambda\text{是}A\text{的特征值} & \implies g\p{\lambda}\text{是}g\p{A}\text{的特征值（}g\text{为任意函数）}              \\
-                                        & \implies\frac1\lambda\text{是}A^{-1}\text{的特征值}                             \\
-                                        & \implies\frac{\det A}\lambda\text{是}A^*\text{的特征值}                         \\
-                                        & \implies\sum_ia_i\lambda^{k_i}+b\text{是}\sum_ia_iA^{k_i}+bE\text{的特征值（线性）}
-        \end{aligned}\\
+        \lambda\text{是}A\text{的特征值}\implies\left\{\begin{aligned}
+            & g\p{\lambda}\text{是}g\p{A}\text{的特征值（}g\text{为任意多项式）} \\
+            & \frac1\lambda\text{是}A^{-1}\text{的特征值（}A\text{可逆时）} \\
+            & \frac{\det A}\lambda\text{是}A^*\text{的特征值（}\lambda\ne0\text{时）}
+        \end{aligned}\right.\\
         f\p{\lambda}=\sum_{i=0}^n\p{-1}^{n-i}\sum_\mu A_{\mu\mu}^{\p{i}}\lambda^{n-i}
         \overset{n=2}{=\!=}\lambda^2-\mathrm{tr}A\cdot\lambda+\det A
     \end{gathered}\]
